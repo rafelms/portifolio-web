@@ -9,10 +9,17 @@
 
   body {
     @apply bg-background text-text font-sans;
+    /* "clip" evita rolagem horizontal sem quebrar o cabeçalho sticky (ao contrário de "hidden") */
+    overflow-x: clip;
+  }
+
+  /* Compensa o cabeçalho fixo ao navegar pelas âncoras */
+  section[id] {
+    scroll-margin-top: 5rem;
   }
 
   ::selection {
-    @apply bg-silver text-on-primary;
+    @apply bg-accent text-on-primary;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -23,7 +30,9 @@
 }
 
 @layer utilities {
-  .glass {
-    @apply bg-surface/50 backdrop-blur-md border border-silver/10 shadow-[0_4px_30px_rgba(0,0,0,0.35)];
+  /* Grade de pontos sutil usada como textura de fundo */
+  .bg-dots {
+    background-image: radial-gradient(rgba(23, 32, 43, 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 }

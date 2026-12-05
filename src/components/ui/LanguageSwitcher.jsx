@@ -12,7 +12,7 @@ export default function LanguageSwitcher() {
     <div
       role="group"
       aria-label="Idioma / Language"
-      className="fixed top-6 right-6 z-50 flex items-center gap-1 p-1 rounded-xl bg-surface/40 backdrop-blur-md border border-silver/15 shadow-lg shadow-black/30"
+      className="flex items-center gap-0.5 rounded-full border border-line bg-surface p-1 shadow-soft"
     >
       {LANGUAGES.map(({ code, label, flag, title }) => {
         const active = locale === code;
@@ -23,17 +23,15 @@ export default function LanguageSwitcher() {
             onClick={() => setLocale(code)}
             aria-pressed={active}
             title={title}
-            className={`flex items-center gap-2 min-h-[36px] px-3 rounded-lg text-sm font-semibold tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light ${
-              active
-                ? 'bg-silver/20 text-text'
-                : 'text-muted hover:text-text hover:bg-silver/10'
+            className={`flex min-h-[36px] items-center gap-1.5 rounded-full px-2.5 font-mono text-xs font-semibold tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              active ? 'bg-primary text-on-primary' : 'text-muted hover:bg-subtle hover:text-text'
             }`}
           >
             <img
               src={flag}
               alt=""
               aria-hidden="true"
-              className={`w-5 h-5 rounded-full object-cover transition-opacity duration-200 ${active ? 'opacity-100' : 'opacity-60'}`}
+              className={`h-4 w-4 rounded-full object-cover transition-opacity duration-200 ${active ? 'opacity-100' : 'opacity-70'}`}
             />
             {label}
           </button>

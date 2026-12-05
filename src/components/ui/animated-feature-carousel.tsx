@@ -63,8 +63,8 @@ const SPRING = { type: "spring", stiffness: 300, damping: 30, mass: 0.6 } as con
 const SWIPE_THRESHOLD = 50
 
 const BADGE_TONES = {
-  live: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
-  soon: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+  live: "bg-emerald-50 text-emerald-700 border-emerald-600/25",
+  soon: "bg-amber-50 text-amber-800 border-amber-600/25",
 } as const
 
 // Composições alternadas para dar ritmo visual entre os slides
@@ -157,7 +157,7 @@ function StageImage({ src, alt, className, imgClassName, delay = 0, fromX = 0 }:
         transition={{ ...SPRING, delay }}
         className={cn(
           "aspect-[16/10] w-full select-none rounded-xl object-cover object-top",
-          "border border-muted/15 bg-background shadow-2xl shadow-black/50",
+          "border border-line bg-background shadow-xl shadow-primary/15",
           imgClassName
         )}
       />
@@ -166,7 +166,7 @@ function StageImage({ src, alt, className, imgClassName, delay = 0, fromX = 0 }:
 }
 
 function Spotlight({ x, y }: { x: MotionValue<number>; y: MotionValue<number> }) {
-  const background = useMotionTemplate`radial-gradient(520px circle at ${x}px ${y}px, rgba(212,212,212,0.08), transparent 70%)`
+  const background = useMotionTemplate`radial-gradient(520px circle at ${x}px ${y}px, rgba(43,72,201,0.06), transparent 70%)`
   return (
     <motion.div
       aria-hidden
@@ -216,7 +216,7 @@ function StepsNav({ items, current, progress, onChange }: {
                 "transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 isCurrent
                   ? "bg-primary/15 text-text ring-1 ring-inset ring-primary/40"
-                  : "bg-surface text-muted hover:bg-surface/70 hover:text-text"
+                  : "bg-surface text-muted ring-1 ring-inset ring-line hover:bg-subtle hover:text-text"
               )}
             >
               <span
@@ -288,7 +288,7 @@ export function FeatureCarousel({ items, labels, interval = 6000, className }: F
   if (!item) return null
 
   const controlButton =
-    "flex h-11 w-11 items-center justify-center rounded-full border border-muted/15 bg-surface text-muted transition-colors duration-200 hover:border-primary/40 hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    "flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors duration-200 hover:border-accent/40 hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 
   return (
     <MotionConfig reducedMotion="user">
@@ -318,9 +318,9 @@ export function FeatureCarousel({ items, labels, interval = 6000, className }: F
           draggable={false}
           className={cn(
             "group relative block cursor-pointer touch-pan-y overflow-hidden rounded-3xl",
-            "border border-muted/15 bg-surface/60 backdrop-blur-sm",
-            "shadow-[0_0_40px_rgba(0,0,0,0.35)] transition-[border-color,box-shadow] duration-300",
-            "hover:border-primary/40 hover:shadow-[0_0_40px_rgba(212,212,212,0.10)]",
+            "border border-line bg-surface/80 backdrop-blur-sm",
+            "shadow-soft transition-[border-color,box-shadow] duration-300",
+            "hover:border-accent/40 hover:shadow-lift",
             "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-4 focus-visible:ring-offset-background"
           )}
         >
@@ -349,7 +349,7 @@ export function FeatureCarousel({ items, labels, interval = 6000, className }: F
                       BADGE_TONES[item.badge.tone]
                     )}>
                       {item.badge.tone === "live" && (
-                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-600" />
                       )}
                       {item.badge.label}
                     </span>
@@ -371,7 +371,7 @@ export function FeatureCarousel({ items, labels, interval = 6000, className }: F
                 {item.tags && item.tags.length > 0 && (
                   <motion.ul custom={3} variants={textVariants} className="flex flex-wrap gap-2">
                     {item.tags.map((tag) => (
-                      <li key={tag} className="rounded-full border border-muted/15 bg-background/50 px-2.5 py-1 text-xs font-medium text-muted">
+                      <li key={tag} className="rounded-full border border-line bg-background/50 px-2.5 py-1 text-xs font-medium text-muted">
                         {tag}
                       </li>
                     ))}

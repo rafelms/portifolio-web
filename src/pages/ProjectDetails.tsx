@@ -37,19 +37,19 @@ export default function ProjectDetails() {
   return (
     <div className="min-h-screen bg-background text-text">
       {/* Navbar / Botão de Retorno */}
-      <nav className="container mx-auto px-4 sm:px-6 py-6 md:py-8 pr-44">
-        <Link to="/#projects" className="inline-flex items-center text-muted hover:text-primary-light transition-colors group text-sm md:text-base">
+      <nav className="container mx-auto px-4 sm:px-6 py-6 md:py-8">
+        <Link to="/#projects" className="inline-flex min-h-11 items-center text-muted hover:text-primary-light transition-colors group text-sm md:text-base">
           <ArrowLeft className="w-4 h-4 md:w-5 md:h-5 mr-2 group-hover:-translate-x-1 transition-transform"/>
           {t.projectDetails.backToPortfolio}
         </Link>
       </nav>
 
       {/* Hero do Projeto */}
-      <header className="container mx-auto px-4 sm:px-6 pt-6 pb-12 md:pt-10 md:pb-16 border-b border-muted/10">
+      <header className="container mx-auto px-4 sm:px-6 pt-6 pb-12 md:pt-10 md:pb-16 border-b border-line">
         <div className="flex flex-col-reverse sm:flex-row sm:justify-between sm:items-start gap-4 mb-4 md:mb-6">
           <div className="flex flex-wrap gap-2">
             {project.tags.map(tag => (
-              <span key={tag} className="px-3 py-1 bg-primary/15 text-primary-light rounded-full text-xs font-bold tracking-wider">
+              <span key={tag} className="px-3 py-1 bg-accent-soft text-accent rounded-full font-mono text-xs font-semibold">
                 {tag}
               </span>
             ))}
@@ -57,16 +57,16 @@ export default function ProjectDetails() {
           {project.role && (
             <span 
               className={`self-start px-4 py-1.5 rounded-full text-xs md:text-sm font-bold tracking-wider uppercase whitespace-nowrap cursor-default shadow-sm ${
-                project.role === "Frontend" ? "bg-green-500/20 text-green-400 border border-green-500/30 shadow-green-500/10" :
-                project.role === "Backend" ? "bg-orange-500/20 text-orange-400 border border-orange-500/30 shadow-orange-500/10" :
-                "bg-amber-500/20 text-amber-400 border border-amber-500/30 shadow-amber-500/10"
+                project.role === "Frontend" ? "bg-emerald-50 text-emerald-700 border border-emerald-600/25" :
+                project.role === "Backend" ? "bg-orange-50 text-orange-800 border border-orange-600/25" :
+                "bg-amber-50 text-amber-800 border border-amber-600/25"
               }`}
             >
               {t.projectDetails.role} {project.role}
             </span>
           )}
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight mb-4">{project.title}</h1>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-4">{project.title}</h1>
         
         {project.period && (
           <div className="flex items-center text-muted mb-6 md:mb-8 text-sm md:text-base font-medium">
@@ -80,7 +80,7 @@ export default function ProjectDetails() {
         </p>
         
         {project.link && project.status === "live" && (
-          <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full sm:w-auto bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded-lg font-medium transition-colors text-sm md:text-base">
+          <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full sm:w-auto bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded-full font-semibold transition-colors text-sm md:text-base">
             {t.projectDetails.accessProject} <ExternalLink className="w-4 h-4 ml-2"/>
           </a>
         )}
@@ -113,7 +113,7 @@ export default function ProjectDetails() {
               >
                 <img
                   src={img}
-                  className={`${isSingle || isLastAndOdd ? 'h-auto max-h-[250px] sm:max-h-[500px]' : 'h-56 sm:h-64'} w-full object-cover rounded-xl border border-muted/15 hover:opacity-80 transition-opacity`}
+                  className={`${isSingle || isLastAndOdd ? 'h-auto max-h-[250px] sm:max-h-[500px]' : 'h-56 sm:h-64'} w-full object-cover rounded-xl border border-line shadow-soft hover:opacity-85 transition-opacity`}
                   alt={`${t.projectDetails.screenshot} ${i + 1} - ${project.title}`}
                   loading="lazy"
                 />
@@ -125,11 +125,12 @@ export default function ProjectDetails() {
 
       {/* Seção de Avaliação / Amostras */}
       {project.testimonials && project.testimonials.length > 0 && (
-        <div className="container mx-auto border-t border-muted/10 pt-10">
+        <div className="container mx-auto border-t border-line pt-10">
           <AnimatedTestimonials 
             title={t.projectDetails.testimonials.title}
             subtitle={t.projectDetails.testimonials.subtitle}
             badgeText={t.projectDetails.testimonials.badge}
+            dotLabel={t.projectDetails.testimonials.dot}
             testimonials={project.testimonials}
           />
         </div>
@@ -137,8 +138,8 @@ export default function ProjectDetails() {
 
       {/* Próximo projeto (o rodapé com copyright é o global, em App.jsx) */}
       {nextProject && (
-        <nav className="container mx-auto px-4 sm:px-6 py-8 md:py-12 mt-8 md:mt-12 border-t border-muted/10 flex justify-center md:justify-end">
-          <Link to={`/projetos/${nextProject.slug}`} className="text-primary-light hover:text-text font-medium text-sm md:text-base text-center">
+        <nav className="container mx-auto px-4 sm:px-6 py-8 md:py-12 mt-8 md:mt-12 border-t border-line flex justify-center md:justify-end">
+          <Link to={`/projetos/${nextProject.slug}`} className="inline-flex min-h-11 items-center text-accent hover:text-text font-medium text-sm md:text-base text-center">
             {t.projectDetails.nextProject} {nextProject.title} &rarr;
           </Link>
         </nav>
@@ -158,13 +159,13 @@ export default function ProjectDetails() {
             autoFocus
             onClick={() => setSelectedImage(null)}
             aria-label={t.projectDetails.closeImage}
-            className="absolute top-4 right-4 md:top-6 md:right-6 text-muted hover:text-text bg-surface/70 hover:bg-surface p-2.5 rounded-full backdrop-blur-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
+            className="absolute top-4 right-4 md:top-6 md:right-6 text-muted hover:text-text bg-surface shadow-soft hover:bg-subtle p-2.5 rounded-full backdrop-blur-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
           >
             <X className="w-6 h-6" aria-hidden="true" />
           </button>
           <img
             src={selectedImage}
-            className="max-w-full max-h-full object-contain rounded-lg shadow-2xl ring-1 ring-muted/15"
+            className="max-w-full max-h-full object-contain rounded-lg shadow-2xl ring-1 ring-line"
             alt={project.title}
             onClick={(e) => e.stopPropagation()}
           />

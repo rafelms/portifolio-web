@@ -28,11 +28,11 @@ const ProjectShowcase = () => {
   );
 
   return (
-    <section className="py-24 px-6 lg:px-12 bg-surface/30 border-t border-muted/10 relative overflow-hidden" id="projects">
+    <section className="pt-4 pb-24 px-4 sm:px-6 lg:px-12 bg-background relative overflow-hidden" id="projects">
       {/* Brilho de fundo sutil na cor primária */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/3 h-[480px] w-[min(900px,100%)] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]"
+        className="pointer-events-none absolute left-1/2 top-1/3 h-[480px] w-[min(900px,100%)] -translate-x-1/2 rounded-full bg-accent/[0.06] blur-[120px]"
       />
 
       <div className="container mx-auto max-w-7xl relative">
@@ -44,7 +44,7 @@ const ProjectShowcase = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl lg:text-5xl font-bold mb-4">{t.showcase.title}</h2>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">{t.showcase.title}</h2>
           <p className="text-muted text-lg max-w-2xl mx-auto">
             {t.showcase.subtitle}
           </p>

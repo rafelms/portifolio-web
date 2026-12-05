@@ -1,110 +1,148 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Download } from 'lucide-react';
-import { ShaderBackground } from '../ui/hero-anim-1';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, Download, MapPin } from 'lucide-react';
 import { SocialLinks } from '../ui/social-links';
 import { useI18n } from '../../lib/i18n-context';
 
-const Hero = () => {
-  const { t, locale } = useI18n();
-  const [text, setText] = useState('');
-  const fullText = t.hero.animatedText;
+const EASE = [0.22, 1, 0.36, 1];
 
-  // Efeito de digitação; reinicia quando o idioma (e o texto) muda
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 18 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease: EASE },
+});
+
+// Efeito de digitação; reinicia quando o idioma (e o texto) muda
+function useTypewriter(fullText, speed = 70) {
+  const reduceMotion = useReducedMotion();
+  const [text, setText] = useState(reduceMotion ? fullText : '');
+
   useEffect(() => {
+    if (reduceMotion) {
+      setText(fullText);
+      return;
+    }
     let i = 0;
     const timer = setInterval(() => {
-      setText(fullText.slice(0, i));
       i++;
-      if (i > fullText.length) {
-        clearInterval(timer);
-      }
-    }, 100);
+      setText(fullText.slice(0, i));
+      if (i >= fullText.length) clearInterval(timer);
+    }, speed);
     return () => clearInterval(timer);
-  }, [fullText]);
+  }, [fullText, speed, reduceMotion]);
+
+  return text;
+}
+
+const Hero = () => {
+  const { t, locale } = useI18n();
+  const fullText = t.hero.animatedText;
+  const text = useTypewriter(fullText);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-24 pb-12 px-4 sm:px-6 lg:px-12">
-      {/* Animated Shader Background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <ShaderBackground className="absolute inset-0" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-background" />
-      </div>
+    <section className="relative overflow-hidden px-4 pb-16 pt-10 sm:px-6 md:pt-16 lg:pb-24 lg:pt-20">
+      {/* Textura de pontos que some nas bordas */}
+      <div
+        aria-hidden="true"
+        className="bg-dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]"
+      />
 
-      <div className="container mx-auto max-w-6xl relative z-10 flex flex-col-reverse lg:flex-row items-center gap-10 lg:gap-12 p-6 sm:p-8 lg:p-12 rounded-3xl bg-background/35 backdrop-blur-md border border-silver/10 shadow-[0_8px_40px_rgba(0,0,0,0.35)]">
-        
-        {/* Text Content */}
-        <div className="flex-1 text-center lg:text-left space-y-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <p className="text-primary-light font-medium tracking-wide uppercase mb-3">
-              {t.hero.role}
-            </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold mb-4 leading-tight">
+      <div className="container relative mx-auto flex max-w-6xl flex-col-reverse items-center gap-12 lg:flex-row lg:gap-16">
+        {/* Texto */}
+        <div className="flex-1 space-y-7 text-center lg:text-left">
+          <motion.div {...fadeUp(0)}>
+            <p className="font-mono text-sm text-muted">{t.hero.greeting}</p>
+            <h1 className="mt-2 text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
               Rafael Santana
             </h1>
-            {/* O texto completo invisível reserva a altura final (evita "pulos" quando quebra linha no mobile) */}
-            <p className="grid text-xl lg:text-2xl text-muted font-light" aria-label={fullText}>
-              <span className="invisible [grid-area:1/1]" aria-hidden="true">{fullText}|</span>
-              <span className="[grid-area:1/1]" aria-hidden="true">
-                {text}
-                <span className="animate-pulse ml-1 text-primary-light">|</span>
-              </span>
+            <p className="mt-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:text-sm">
+              {t.hero.role}
             </p>
           </motion.div>
 
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-muted max-w-2xl mx-auto lg:mx-0 text-base sm:text-lg leading-relaxed"
+          {/* O texto completo invisível reserva a altura final (evita "pulos" quando quebra linha no mobile) */}
+          <motion.p {...fadeUp(0.1)} className="grid font-mono text-base text-text sm:text-lg" aria-label={fullText}>
+            <span className="invisible [grid-area:1/1]" aria-hidden="true">&gt; {fullText}_</span>
+            <span className="[grid-area:1/1]" aria-hidden="true">
+              <span className="text-accent">&gt;</span> {text}
+              <span className="ml-0.5 inline-block h-[1.1em] w-[0.55em] translate-y-[0.18em] bg-accent animate-caret motion-reduce:animate-none" />
+            </span>
+          </motion.p>
+
+          <motion.p
+            {...fadeUp(0.2)}
+            className="mx-auto max-w-2xl text-base leading-relaxed text-muted sm:text-lg lg:mx-0"
           >
             {t.hero.description}
           </motion.p>
 
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start"
+          {/* Situação atual */}
+          <motion.div
+            {...fadeUp(0.28)}
+            className="mx-auto flex max-w-xl items-start gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-left shadow-soft lg:mx-0"
           >
-            <a 
-              href={locale === 'en' ? "/assets/resume-rafael-menezes-english.pdf" : "/assets/Currículo Profissional.pdf"} 
-              download
-              className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-primary text-on-primary font-semibold rounded-full overflow-hidden transition-all hover:scale-105 hover:shadow-[0_0_24px_rgba(212,212,212,0.35)]"
-            >
-              <span aria-hidden="true" className="absolute inset-0 w-full h-full bg-primary-hover transition-transform duration-300 origin-left scale-x-0 group-hover:scale-x-100" />
-              <span className="relative z-10 flex items-center gap-2">
-                {t.hero.downloadCv} <Download size={20} aria-hidden="true" />
+            <span className="relative mt-1.5 flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-600" />
+            </span>
+            <p className="text-sm leading-relaxed text-text">
+              <span className="mr-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-muted">
+                {t.hero.currentlyLabel}
               </span>
-            </a>
-            
+              {t.hero.currently}
+            </p>
+          </motion.div>
+
+          <motion.div
+            {...fadeUp(0.36)}
+            className="flex flex-col items-center gap-5 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start"
+          >
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <a
+                href={locale === 'en' ? '/assets/resume-rafael-menezes-english.pdf' : '/assets/Currículo Profissional.pdf'}
+                download
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 font-semibold text-on-primary shadow-lift transition-colors duration-200 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                {t.hero.downloadCv}
+                <Download size={18} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-y-0.5" />
+              </a>
+              <a
+                href="#projects"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 py-3 font-semibold text-text transition-colors duration-200 hover:border-text/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                {t.hero.viewProjects}
+                <ArrowDown size={18} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-y-0.5" />
+              </a>
+            </div>
+
             <SocialLinks
-              className="flex items-center gap-4"
-              linkClassName="p-3 bg-surface rounded-full text-muted hover:text-on-primary hover:bg-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
+              className="flex items-center gap-2"
+              linkClassName="flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-surface hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [&_svg]:h-5 [&_svg]:w-5"
             />
           </motion.div>
         </div>
 
-        {/* Profile Image */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          className="flex-1 relative max-w-[18rem] sm:max-w-sm lg:max-w-md w-full"
+        {/* Foto */}
+        <motion.figure
+          initial={{ opacity: 0, y: 24, rotate: -2 }}
+          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          transition={{ duration: 0.8, ease: EASE }}
+          className="w-full max-w-[12.5rem] shrink-0 sm:max-w-xs lg:max-w-sm"
         >
-          <div className="relative aspect-square rounded-3xl overflow-hidden glass p-2">
-            <img 
-              src="/assets/rafael-foto.jpeg" 
+          <div className="rounded-[28px] border border-line bg-surface p-2 shadow-lift transition-transform duration-500 ease-out hover:-rotate-1 hover:scale-[1.01]">
+            <img
+              src="/assets/rafael-foto.jpeg"
               alt="Rafael Menezes de Santana"
-              className="w-full h-full object-cover object-[75%_25%] rounded-2xl grayscale-[20%] hover:grayscale-0 transition-all duration-500"
+              width="400"
+              height="500"
+              className="aspect-[4/5] w-full rounded-[22px] object-cover object-[75%_25%]"
             />
           </div>
-        </motion.div>
-
+          <figcaption className="mt-4 flex items-center justify-center gap-1.5 whitespace-nowrap font-mono text-xs text-muted">
+            <MapPin size={14} aria-hidden="true" className="text-accent" />
+            {t.hero.location}
+          </figcaption>
+        </motion.figure>
       </div>
     </section>
   );

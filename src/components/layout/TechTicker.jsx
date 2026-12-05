@@ -6,7 +6,8 @@ const technologies = [
   { name: "PostgreSQL", icon: "/tech-icons/postgresql-logo-svgrepo-com.svg", color: "group-hover:text-[#336791]" },
   { name: "Git", icon: "/tech-icons/git-svgrepo-com.svg", color: "group-hover:text-[#F05032]" },
   { name: "Docker", icon: "/tech-icons/docker-svgrepo-com.svg", color: "group-hover:text-[#2496ED]" },
-  { name: "CI/CD", icon: "/tech-icons/github-color-svgrepo-com.svg", color: "group-hover:text-white" },
+  { name: "Linux", icon: "/tech-icons/linux-simpleicons.svg", color: "group-hover:text-[#C99A00]" },
+  { name: "CI/CD", icon: "/tech-icons/github-color-svgrepo-com.svg", color: "group-hover:text-text" },
   { name: "Tailwind CSS", icon: "/tech-icons/tailwind-svgrepo-com.svg", color: "group-hover:text-[#06B6D4]" }
 ];
 
@@ -34,9 +35,9 @@ function TickerTrack({ hidden = false }) {
                 src={tech.icon}
                 alt=""
                 loading="lazy"
-                className="w-8 h-8 md:w-10 md:h-10 object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
+                className="w-8 h-8 md:w-10 md:h-10 object-contain grayscale opacity-70 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100"
               />
-              <span className={`text-lg md:text-2xl font-bold text-muted/60 uppercase tracking-wider transition-colors duration-300 ${tech.color}`}>
+              <span className={`font-mono text-base md:text-xl font-semibold text-muted uppercase tracking-wider transition-colors duration-300 ${tech.color}`}>
                 {tech.name}
               </span>
             </li>
@@ -48,7 +49,7 @@ function TickerTrack({ hidden = false }) {
 }
 
 const TechTicker = () => (
-  <div className="w-full bg-surface border-y border-muted/10 py-6 overflow-hidden flex whitespace-nowrap">
+  <div className="w-full bg-surface border-y border-line py-5 overflow-hidden flex whitespace-nowrap">
     <TickerTrack />
     <TickerTrack hidden />
   </div>

@@ -2,9 +2,9 @@ import { Routes, Route, Outlet } from 'react-router-dom';
 import Home from '@/pages/Home';
 import ProjectDetails from '@/pages/ProjectDetails';
 import NotFound from '@/pages/NotFound';
+import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import ScrollToTop from '@/components/utils/ScrollToTop';
-import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 
 function MainLayout() {
   return (
@@ -17,9 +17,9 @@ function MainLayout() {
 
 function App() {
   return (
-    <div className="min-h-screen bg-background overflow-x-hidden">
+    <div className="min-h-screen bg-background">
       <ScrollToTop />
-      <LanguageSwitcher />
+      <Header />
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
@@ -32,5 +32,3 @@ function App() {
 }
 
 export default App;
-
-

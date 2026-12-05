@@ -8,6 +8,8 @@ function GmailIcon({ size = 24 }) {
   );
 }
 
+export const CONTACT_EMAIL_URL = 'https://mail.google.com/mail/?view=cm&fs=1&to=menezesrafaelsantana@gmail.com&su=Contato%20via%20Portf%C3%B3lio&body=Ol%C3%A1%20Rafael,%0A%0AGostaria%20de%20conversar%20sobre...';
+
 // Fonte única dos contatos usados no Hero e no Footer
 const SOCIAL_LINKS = [
   {
@@ -22,7 +24,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Gmail',
-    href: 'https://mail.google.com/mail/?view=cm&fs=1&to=menezesrafaelsantana@gmail.com&su=Contato%20via%20Portf%C3%B3lio&body=Ol%C3%A1%20Rafael,%0A%0AGostaria%20de%20conversar%20sobre...',
+    href: CONTACT_EMAIL_URL,
     Icon: GmailIcon,
   },
   {
