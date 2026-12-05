@@ -162,7 +162,7 @@ const projects: ProjectSource[] = [
   {
     slug: "certifica",
     link: "https://certifica.seduc.to.gov.br/login",
-    tags: ["Java", "Spring Boot", "PostgreSQL", "REST API"],
+    tags: ["Java", "Spring Boot", "PostgreSQL", "REST API", "GitHub Actions"],
     image: "/assets/projects/certifica/Certifica1.png",
     status: "live",
     role: "Backend",
@@ -177,7 +177,7 @@ const projects: ProjectSource[] = [
         description: "API REST stateless responsável por processar regras de negócio relacionadas à submissão, análise e aprovação de certificados, para a progressão de servidores da área da educação da SEDUC-TO.",
         period: "Fevereiro/2026 - atualmente",
         problem: "O processo manual de validação de certificados para progressão de milhares de servidores da educação era moroso, propenso a erros e carecia de uma trilha de auditoria clara.",
-        solution: "O sistema lida com alta carga e garante a integridade dos dados no PostgreSQL. Atualmente, desempenho um papel fundamental na manutenção ativa, refatoração arquitetural e escalabilidade contínua da aplicação. Atuo no estudo e implementação de novas funcionalidades, garantindo que o ciclo de vida do sistema se mantenha saudável, seguro e pronto para absorver novas demandas sem indisponibilidades.",
+        solution: "O sistema lida com alta carga e garante a integridade dos dados no PostgreSQL. Fui o responsável individual pela esteira de CI/CD com GitHub Actions (build, testes automatizados e validações antes da integração do código), pelas diretrizes de segurança e de desenvolvimento com verificações automatizadas (DevSecOps) e pela observabilidade da aplicação, com logs estruturados e monitoramento que apoiam o diagnóstico de falhas. Também atuo na manutenção ativa, na refatoração arquitetural e na implementação de novas funcionalidades, garantindo que o ciclo de vida do sistema se mantenha saudável, seguro e pronto para absorver novas demandas sem indisponibilidades.",
       },
       en: {
         title: "Certifica",
@@ -185,7 +185,7 @@ const projects: ProjectSource[] = [
         description: "Stateless REST API responsible for processing business rules related to the submission, analysis, and approval of certificates for the progression of education servers at SEDUC-TO.",
         period: "February/2026 - currently",
         problem: "The manual process of validating certificates for the progression of thousands of education servers was slow, prone to errors, and lacked a clear audit trail.",
-        solution: "The system handles high loads and ensures data integrity in PostgreSQL. Currently, I play a fundamental role in the active maintenance, architectural refactoring, and continuous scalability of the application. I work on studying and implementing new features, ensuring that the system's lifecycle remains healthy, secure, and ready to absorb new demands without downtime.",
+        solution: "The system handles high loads and ensures data integrity in PostgreSQL. I was solely responsible for the CI/CD pipeline with GitHub Actions (build, automated tests and validations before code integration), for the security and development guidelines with automated checks (DevSecOps), and for the application's observability, with structured logs and monitoring that support failure diagnosis. I also work on active maintenance, architectural refactoring and the implementation of new features, ensuring that the system's lifecycle remains healthy, secure, and ready to absorb new demands without downtime.",
       },
     },
   },
