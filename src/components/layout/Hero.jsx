@@ -53,7 +53,7 @@ const Hero = () => {
           <motion.div {...fadeUp(0)}>
             <p className="font-mono text-sm text-muted">{t.hero.greeting}</p>
             <h1 className="mt-2 text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-              Rafael Santana
+              Rafael Menezes
             </h1>
             <p className="mt-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:text-sm">
               {t.hero.role}
