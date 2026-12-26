@@ -8,10 +8,10 @@ import { useI18n } from '@/lib/i18n-context';
 import { useTheme } from '@/lib/theme-context';
 
 const BASE = 56;
-const GROWTH = 40;
+const GROWTH = 30;
 const GAP = 8;
 const REACH = 170; // distância do cursor em que o ícone começa a crescer
-const MIN_WIDTH = 1030; // cabe a dock ampliada numa linha só; abaixo disso não amplia
+const MIN_WIDTH = 1064; // cabe a dock ampliada numa linha só; abaixo disso não amplia
 
 /** Amplia os ícones perto do cursor, como na dock do Mac. */
 function useMagnify(disabled) {
