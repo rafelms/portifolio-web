@@ -28,7 +28,7 @@ O frontend segue uma estrutura modular, limpa e baseada em componentes focados (
   * `About.jsx`: Resumo profissional e competencias agrupadas.
   * `MultiAgent.jsx`: Bloco sobre desenvolvimento com times de agentes de IA.
   * `Footer.jsx`: Secao de contato e links uteis.
-* `src/components/ui/` - Componentes reutilizaveis (`stack-object.jsx` com o objeto 3D em CSS, carrossel de projetos, listas, links de contato etc.).
+* `src/components/ui/` - Componentes reutilizaveis (`stack-object.jsx` com o objeto 3D em CSS, carrossel de projetos, listas, links de contato, `pixel-trail.tsx` com o rastro do cursor etc.).
 * `src/pages/` - Pagina inicial, pagina de detalhes de cada projeto (`/projetos/:slug`) e pagina 404.
 * `src/data/projects.ts` - Dados dos projetos, com os textos de cada idioma lado a lado.
 * `src/data/technologies.ts` - Tecnologias da dock e os projetos em que cada uma aparece. Ao criar um projeto, inclua-o aqui e adicione a miniatura em `public/assets/projects/thumbs/<slug>.webp`.
