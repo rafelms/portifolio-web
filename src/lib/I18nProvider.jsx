@@ -1,14 +1,10 @@
-import { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
-import { pt } from '../locales/pt';
-import { en } from '../locales/en';
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { I18nContext } from '@/lib/i18n-context';
+import { pt } from '@/locales/pt';
+import { en } from '@/locales/en';
 
 const DICTIONARIES = { pt, en };
 const STORAGE_KEY = 'locale';
-
-/** @typedef {{ locale: 'pt' | 'en', setLocale: (locale: string) => void, t: typeof pt }} I18nValue */
-
-/** @type {import('react').Context<I18nValue | undefined>} */
-const I18nContext = createContext(undefined);
 
 // localStorage pode lançar erro (modo privado, cookies bloqueados)
 function readStoredLocale() {
@@ -20,7 +16,7 @@ function readStoredLocale() {
   }
 }
 
-export function I18nProvider({ children }) {
+export default function I18nProvider({ children }) {
   // Leitura síncrona evita renderizar em PT e trocar logo em seguida
   const [locale, setLocaleState] = useState(readStoredLocale);
 
@@ -41,12 +37,4 @@ export function I18nProvider({ children }) {
   const value = useMemo(() => ({ locale, setLocale, t: DICTIONARIES[locale] }), [locale, setLocale]);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
-}
-
-export function useI18n() {
-  const context = useContext(I18nContext);
-  if (context === undefined) {
-    throw new Error('useI18n must be used within an I18nProvider');
-  }
-  return context;
 }

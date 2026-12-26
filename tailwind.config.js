@@ -7,43 +7,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Tema claro "papel e tinta" com acento cobalto.
-        // Contrastes (sobre background): text 15.6:1 · muted 5.6:1 · accent 7.1:1
-        background: '#F6F5F1', // Papel quente
-        surface: '#FFFFFF', // Cartões e superfícies elevadas
-        subtle: '#EEECE6', // Faixas e seções alternadas
-        line: '#E2DFD6', // Bordas e divisores
-        primary: '#17202B', // Tinta — fundos de botões/badges (texto branco: 16.6:1)
-        'primary-hover': '#2B48C9', // Cobalto — hover de fundos
-        'primary-light': '#2B48C9', // Destaque em texto/ícones
-        'on-primary': '#FFFFFF',
+        // Tema claro neutro; o cobalto aparece só em botões, links e seleção.
+        background: '#FFFFFF',
+        surface: '#F5F5F7', // Seções alternadas e caixas
+        fill: '#E8E8ED', // Trilhos e botões secundários
+        line: '#D2D2D7', // Divisores
+        text: '#1D1D1F',
+        muted: '#5F5F64', // Texto secundário (5:1 ou mais sobre fill)
         accent: '#2B48C9',
-        'accent-soft': '#E7EBFB',
-        highlight: '#F2A65A', // Âmbar — apenas decorativo (pontos da linha do tempo)
-        text: '#17202B',
-        muted: '#5A6372', // Texto secundário
+        'accent-hover': '#1E37A6',
+        device: '#1D1D1F', // Moldura do tablet
       },
       fontFamily: {
-        sans: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        mono: ['ui-monospace', '"SF Mono"', 'Menlo', 'monospace'],
       },
-      boxShadow: {
-        soft: '0 1px 2px rgba(23,32,43,0.04), 0 8px 24px -12px rgba(23,32,43,0.12)',
-        lift: '0 2px 4px rgba(23,32,43,0.04), 0 24px 48px -24px rgba(23,32,43,0.28)',
+      maxWidth: {
+        page: '1120px',
       },
-      animation: {
-        'marquee': 'marquee 25s linear infinite',
-        'caret': 'caret 1.1s step-start infinite',
+      transitionTimingFunction: {
+        apple: 'cubic-bezier(0.32, 0.72, 0, 1)',
       },
-      keyframes: {
-        marquee: {
-          '0%': { transform: 'translateX(0%)' },
-          '100%': { transform: 'translateX(-100%)' },
-        },
-        caret: {
-          '50%': { opacity: '0' },
-        },
-      }
     },
   },
   plugins: [],

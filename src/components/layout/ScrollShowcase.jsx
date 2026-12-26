@@ -1,51 +1,55 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
-import { ContainerScroll } from '../ui/container-scroll-animation';
-import { useI18n } from '../../lib/i18n-context';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useI18n } from '@/lib/i18n-context';
 
 const FEATURED = {
   slug: 'commit-engenharia',
   image: '/assets/projects/commit-engenharia/Commit1.png',
 };
 
-// Transição "deslizante" entre a trajetória e o carrossel de projetos
+// Tablet em perspectiva que se endireita conforme a página desce
 const ScrollShowcase = () => {
   const { t } = useI18n();
   const s = t.scrollShowcase;
+  const ref = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] });
+  const rotateX = useTransform(scrollYProgress, [0.2, 1], [24, 0]);
+  const scale = useTransform(scrollYProgress, [0.2, 1], [0.94, 1]);
+  const href = `/projetos/${FEATURED.slug}`;
 
   return (
-    <div className="overflow-hidden bg-background">
-      <ContainerScroll
-        titleComponent={
-          <>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">{s.eyebrow}</p>
-            <h2 className="mb-16 mt-4 text-2xl font-semibold tracking-tight text-text sm:text-4xl md:mb-24">
-              {s.titleTop}
-              <span className="mt-2 block text-balance text-4xl font-bold leading-[1.05] sm:text-6xl md:text-7xl">
-                {s.titleBottom}
-              </span>
-            </h2>
-          </>
-        }
-      >
-        <Link
-          to={`/projetos/${FEATURED.slug}`}
-          className="group relative block h-full w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
-        >
-          {/* Altura de 113% esconde a faixa clara que existe na base do print */}
-          <img
-            src={FEATURED.image}
-            alt={s.imageAlt}
-            loading="lazy"
-            draggable={false}
-            className="h-[113%] w-full object-cover object-left-top"
-          />
-          <span className="absolute bottom-3 left-3 right-3 inline-flex items-center justify-between gap-3 rounded-xl bg-surface/90 px-4 py-2.5 font-mono text-xs text-text shadow-soft backdrop-blur sm:bottom-5 sm:left-5 sm:right-auto">
-            <span className="truncate">{s.caption}</span>
-            <ArrowUpRight className="h-4 w-4 shrink-0 text-accent transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-          </span>
+    <div className="page">
+      <h2 className="text-balance text-center text-[clamp(36px,6vw,80px)] font-semibold leading-[1.08] tracking-[-0.04em]">
+        {s.titleTop} <br className="hidden sm:block" />
+        {s.titleBottom}
+      </h2>
+
+      <div ref={ref} className="mx-auto mt-14 max-w-[1040px]" style={{ perspective: 1200 }}>
+        <motion.div style={reduceMotion ? undefined : { rotateX, scale, transformOrigin: '50% 100%' }}>
+          <Link
+            to={href}
+            aria-label={`${s.cta}: ${s.caption}`}
+            className="block rounded-[clamp(20px,3vw,40px)] bg-device p-[clamp(8px,1.6vw,20px)] shadow-[inset_0_0_0_1px_#48484A,0_60px_80px_-40px_rgba(0,0,0,0.35)]"
+          >
+            <img
+              src={FEATURED.image}
+              alt={s.imageAlt}
+              loading="lazy"
+              draggable={false}
+              className="aspect-[1440/796] w-full rounded-[clamp(12px,1.8vw,22px)] object-cover object-top"
+            />
+          </Link>
+        </motion.div>
+      </div>
+
+      <p className="mt-7 flex flex-wrap items-center justify-center gap-x-2 text-muted">
+        {s.caption}
+        <Link to={href} className="link font-medium">
+          {s.cta}
         </Link>
-      </ContainerScroll>
+      </p>
     </div>
   );
 };

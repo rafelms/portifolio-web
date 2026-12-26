@@ -1,181 +1,171 @@
-import { ArrowLeft, ExternalLink, X, Calendar } from "lucide-react";
-import { useEffect, useState } from "react";
-import { AnimatedTestimonials } from "@/components/blocks/animated-testimonials";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useLayoutEffect, useRef, useState } from "react";
+import { ChevronLeft, X } from "lucide-react";
+import { Link, Navigate, useParams } from "react-router-dom";
+import RowList from "@/components/ui/row-list";
 import { getProjects } from "@/data/projects";
-import { useI18n } from "../lib/i18n-context";
+import { useI18n } from "@/lib/i18n-context";
+
+function ImageDialog({ src, label, closeLabel, onClose }: {
+  src: string;
+  label: string;
+  closeLabel: string;
+  onClose: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  // <dialog> nativo: prende o foco e fecha com Esc. O layout effect roda close() antes
+  // de o elemento sair da página, o que devolve o foco ao botão de origem.
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialog?.showModal();
+    return () => {
+      dialog?.close();
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
+  return (
+    <dialog
+      ref={ref}
+      aria-label={label}
+      onCancel={onClose}
+      onClick={(e) => {
+        if (!(e.target instanceof HTMLImageElement)) onClose();
+      }}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none place-items-center bg-white/95 p-4 pt-20 backdrop:bg-transparent open:grid md:p-16"
+    >
+      <button type="button" onClick={onClose} aria-label={closeLabel} className="button-icon absolute right-4 top-4 md:right-6 md:top-6">
+        <X size={20} aria-hidden="true" />
+      </button>
+      <img src={src} alt={label} className="max-h-full min-h-0 max-w-full rounded-2xl object-contain shadow-[0_0_0_1px_rgba(0,0,0,0.08)]" />
+    </dialog>
+  );
+}
 
 export default function ProjectDetails() {
   const { slug } = useParams();
   const { t, locale } = useI18n();
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  
+  const [openImage, setOpenImage] = useState<number | null>(null);
+
   const projects = getProjects(locale);
-  const index = projects.findIndex(p => p.slug === slug);
+  const index = projects.findIndex((p) => p.slug === slug);
   const project = projects[index];
-  const nextProject = projects.length > 1 ? projects[(index + 1) % projects.length] : undefined;
 
-  // Fecha o modal com Esc e trava a rolagem da página enquanto ele estiver aberto
-  useEffect(() => {
-    if (!selectedImage) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedImage(null);
-    };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [selectedImage]);
+  if (!project) return <Navigate to="/" replace />;
 
-  if (!project) {
-    return <Navigate to="/" replace />;
-  }
+  const d = t.projectDetails;
+  const nextProject = projects[(index + 1) % projects.length];
+  const imageAlt = (i: number) => `${d.screenshot} ${i + 1}, ${project.title}`;
+  const [cover, ...others] = project.gallery;
+  const action = project.link
+    ? { href: project.link, label: d.accessProject }
+    : project.repo
+      ? { href: project.repo, label: d.viewRepo }
+      : null;
 
   return (
-    <div className="min-h-screen bg-background text-text">
-      {/* Navbar / Botão de Retorno */}
-      <nav className="container mx-auto px-4 sm:px-6 py-6 md:py-8">
-        <Link to="/#projects" className="inline-flex min-h-11 items-center text-muted hover:text-primary-light transition-colors group text-sm md:text-base">
-          <ArrowLeft className="w-4 h-4 md:w-5 md:h-5 mr-2 group-hover:-translate-x-1 transition-transform"/>
-          {t.projectDetails.backToPortfolio}
+    <main>
+      <header className="page pb-16 pt-6 md:pb-[72px]">
+        <Link to="/#projects" className="link -ml-1.5 gap-0.5">
+          <ChevronLeft size={20} aria-hidden="true" />
+          {d.backToPortfolio}
         </Link>
-      </nav>
-
-      {/* Hero do Projeto */}
-      <header className="container mx-auto px-4 sm:px-6 pt-6 pb-12 md:pt-10 md:pb-16 border-b border-line">
-        <div className="flex flex-col-reverse sm:flex-row sm:justify-between sm:items-start gap-4 mb-4 md:mb-6">
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map(tag => (
-              <span key={tag} className="px-3 py-1 bg-accent-soft text-accent rounded-full font-mono text-xs font-semibold">
-                {tag}
-              </span>
-            ))}
-          </div>
-          {project.role && (
-            <span 
-              className={`self-start px-4 py-1.5 rounded-full text-xs md:text-sm font-bold tracking-wider uppercase whitespace-nowrap cursor-default shadow-sm ${
-                project.role === "Frontend" ? "bg-emerald-50 text-emerald-700 border border-emerald-600/25" :
-                project.role === "Backend" ? "bg-orange-50 text-orange-800 border border-orange-600/25" :
-                "bg-amber-50 text-amber-800 border border-amber-600/25"
-              }`}
-            >
-              {t.projectDetails.role} {project.role}
-            </span>
-          )}
-        </div>
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-4">{project.title}</h1>
-        
-        {project.period && (
-          <div className="flex items-center text-muted mb-6 md:mb-8 text-sm md:text-base font-medium">
-            <Calendar className="w-4 h-4 md:w-5 md:h-5 mr-2 text-primary-light" />
-            <span>{t.projectDetails.period} {project.period}</span>
-          </div>
-        )}
-
-        <p className="text-lg md:text-xl text-muted max-w-3xl leading-relaxed mb-6 md:mb-8">
-          {project.description}
-        </p>
-        
-        {project.link && project.status === "live" && (
-          <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full sm:w-auto bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded-full font-semibold transition-colors text-sm md:text-base">
-            {t.projectDetails.accessProject} <ExternalLink className="w-4 h-4 ml-2"/>
-          </a>
-        )}
-        {project.repo && (
-          <a href={project.repo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center w-full sm:w-auto bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded-full font-semibold transition-colors text-sm md:text-base">
-            {t.projectDetails.viewRepo} <ExternalLink className="w-4 h-4 ml-2" aria-hidden="true" />
+        <h1 className="mt-6 text-balance text-[clamp(40px,6.4vw,88px)] font-bold leading-none tracking-[-0.045em]">{project.title}</h1>
+        <p className="mt-5 max-w-[32em] text-[clamp(20px,2.2vw,28px)] font-medium leading-[1.3] tracking-[-0.02em]">{project.description}</p>
+        {action && (
+          <a href={action.href} target="_blank" rel="noopener noreferrer" className="button-primary mt-8">
+            {action.label}
           </a>
         )}
       </header>
 
-      {/* Galeria e Descrição */}
-      <main className="container mx-auto px-4 sm:px-6 py-10 md:py-16 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
-        <div className="space-y-6 md:space-y-8 text-text leading-relaxed text-base md:text-lg">
-          <div>
-            <h2 className="text-xl md:text-2xl font-bold text-text mb-3 md:mb-4">{t.projectDetails.problem}</h2>
-            <p>{project.problem}</p>
-          </div>
-          <div>
-            <h2 className="text-xl md:text-2xl font-bold text-text mb-3 md:mb-4">{t.projectDetails.solution}</h2>
-            <p>{project.solution}</p>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {project.gallery.map((img, i) => {
-            const isSingle = project.gallery.length === 1;
-            const isLastAndOdd = project.gallery.length % 2 !== 0 && i === project.gallery.length - 1;
-            
-            return (
-              <button
-                key={img}
-                type="button"
-                onClick={() => setSelectedImage(img)}
-                aria-label={`${t.projectDetails.openImage}: ${t.projectDetails.screenshot} ${i + 1}`}
-                className={`${isSingle || isLastAndOdd ? 'sm:col-span-2' : 'col-span-1'} block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light`}
-              >
-                <img
-                  src={img}
-                  className={`${isSingle || isLastAndOdd ? 'h-auto max-h-[250px] sm:max-h-[500px]' : 'h-56 sm:h-64'} w-full object-cover rounded-xl border border-line shadow-soft hover:opacity-85 transition-opacity`}
-                  alt={`${t.projectDetails.screenshot} ${i + 1} - ${project.title}`}
-                  loading="lazy"
-                />
-              </button>
-            );
-          })}
-        </div>
-      </main>
-
-      {/* Seção de Avaliação / Amostras */}
-      {project.testimonials && project.testimonials.length > 0 && (
-        <div className="container mx-auto border-t border-line pt-10">
-          <AnimatedTestimonials 
-            title={t.projectDetails.testimonials.title}
-            subtitle={t.projectDetails.testimonials.subtitle}
-            badgeText={t.projectDetails.testimonials.badge}
-            dotLabel={t.projectDetails.testimonials.dot}
-            testimonials={project.testimonials}
-          />
-        </div>
-      )}
-
-      {/* Próximo projeto (o rodapé com copyright é o global, em App.jsx) */}
-      {nextProject && (
-        <nav className="container mx-auto px-4 sm:px-6 py-8 md:py-12 mt-8 md:mt-12 border-t border-line flex justify-center md:justify-end">
-          <Link to={`/projetos/${nextProject.slug}`} className="inline-flex min-h-11 items-center text-accent hover:text-text font-medium text-sm md:text-base text-center">
-            {t.projectDetails.nextProject} {nextProject.title} &rarr;
-          </Link>
-        </nav>
-      )}
-
-      {/* Modal de Imagem */}
-      {selectedImage && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={project.title}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 p-4 md:p-8 backdrop-blur-sm"
-          onClick={() => setSelectedImage(null)}
-        >
-          <button
-            type="button"
-            autoFocus
-            onClick={() => setSelectedImage(null)}
-            aria-label={t.projectDetails.closeImage}
-            className="absolute top-4 right-4 md:top-6 md:right-6 text-muted hover:text-text bg-surface shadow-soft hover:bg-subtle p-2.5 rounded-full backdrop-blur-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
-          >
-            <X className="w-6 h-6" aria-hidden="true" />
+      <div className="bg-surface py-10 md:py-16">
+        <div className="page">
+          <button type="button" onClick={() => setOpenImage(0)} aria-label={`${d.openImage}: ${imageAlt(0)}`} className="block w-full cursor-zoom-in rounded-3xl">
+            <img src={cover} alt="" className="w-full rounded-2xl shadow-[0_30px_60px_-30px_rgba(0,0,0,0.25)] md:rounded-3xl" />
           </button>
-          <img
-            src={selectedImage}
-            className="max-w-full max-h-full object-contain rounded-lg shadow-2xl ring-1 ring-line"
-            alt={project.title}
-            onClick={(e) => e.stopPropagation()}
-          />
+        </div>
+      </div>
+
+      <div className="page grid items-start gap-x-16 gap-y-12 py-16 md:py-[88px] lg:grid-cols-[minmax(0,3fr)_minmax(0,1.3fr)]">
+        <div className="space-y-12">
+          {[[d.problem, project.problem], [d.solution, project.solution]].map(([title, text]) => (
+            <section key={title}>
+              <h2 className="text-[28px] font-semibold leading-tight tracking-[-0.02em]">{title}</h2>
+              <p className="mt-3 max-w-[38em] text-[19px] leading-[1.55] text-muted">{text}</p>
+            </section>
+          ))}
+        </div>
+        <RowList
+          className="bg-surface sm:[&>div]:flex-col"
+          titleClass=""
+          rows={[
+            { title: d.role, text: project.role },
+            { title: d.period, text: project.period },
+            { title: d.technologies, text: project.tags.join(", ") },
+          ]}
+        />
+      </div>
+
+      {others.length > 0 && (
+        <div className="page grid gap-6 pb-16 md:grid-cols-2 md:pb-[88px]">
+          {others.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              onClick={() => setOpenImage(i + 1)}
+              aria-label={`${d.openImage}: ${imageAlt(i + 1)}`}
+              className="cursor-zoom-in rounded-[20px]"
+            >
+              <img
+                src={src}
+                alt=""
+                loading="lazy"
+                className="aspect-[16/10] w-full rounded-[20px] object-cover object-top shadow-[0_0_0_1px_rgba(0,0,0,0.08)]"
+              />
+            </button>
+          ))}
         </div>
       )}
-    </div>
+
+      {project.testimonial && (
+        <section className="bg-surface py-16 md:py-[88px]">
+          <figure className="page">
+            <blockquote className="max-w-[32em] text-[clamp(20px,2.2vw,28px)] font-medium leading-[1.4] tracking-[-0.02em]">
+              “{project.testimonial.content}”
+            </blockquote>
+            <figcaption className="mt-8 flex items-center gap-4">
+              <img src={project.testimonial.avatar} alt="" loading="lazy" className="h-14 w-14 rounded-full object-cover" />
+              <span>
+                <span className="block font-semibold">{project.testimonial.name}</span>
+                <span className="block text-[15px] text-muted">
+                  {project.testimonial.role}, {project.testimonial.company}
+                </span>
+              </span>
+            </figcaption>
+          </figure>
+        </section>
+      )}
+
+      <nav aria-label={d.nextProject} className="page">
+        <div className="border-t border-line py-10 text-center">
+          <p className="text-[15px] text-muted">{d.nextProject}</p>
+          <Link to={`/projetos/${nextProject.slug}`} className="link text-[28px] font-semibold leading-tight tracking-[-0.02em]">
+            {nextProject.title}
+          </Link>
+        </div>
+      </nav>
+
+      {openImage !== null && (
+        <ImageDialog
+          src={project.gallery[openImage]}
+          label={imageAlt(openImage)}
+          closeLabel={d.closeImage}
+          onClose={() => setOpenImage(null)}
+        />
+      )}
+    </main>
   );
 }

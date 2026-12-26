@@ -8,18 +8,23 @@
   }
 
   body {
-    @apply bg-background text-text font-sans;
+    @apply bg-background text-text font-sans text-[17px] leading-normal;
     /* "clip" evita rolagem horizontal sem quebrar o cabeçalho sticky (ao contrário de "hidden") */
     overflow-x: clip;
   }
 
   /* Compensa o cabeçalho fixo ao navegar pelas âncoras */
-  section[id] {
+  [id] {
     scroll-margin-top: 5rem;
   }
 
+  :focus-visible {
+    outline: 3px solid theme('colors.accent');
+    outline-offset: 3px;
+  }
+
   ::selection {
-    @apply bg-accent text-on-primary;
+    @apply bg-accent text-white;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -29,10 +34,46 @@
   }
 }
 
-@layer utilities {
-  /* Grade de pontos sutil usada como textura de fundo */
-  .bg-dots {
-    background-image: radial-gradient(rgba(23, 32, 43, 0.09) 1px, transparent 1px);
-    background-size: 22px 22px;
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-6;
+  }
+
+  .title-section {
+    @apply text-balance font-semibold;
+    font-size: clamp(32px, 4.4vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .button-primary,
+  .button-secondary {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full px-6 font-medium transition-colors duration-200;
+  }
+
+  .button-primary {
+    @apply bg-accent text-white hover:bg-accent-hover;
+  }
+
+  .button-secondary {
+    @apply bg-fill text-text hover:bg-line;
+  }
+
+  .button-icon {
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded-full bg-fill text-text transition-colors duration-200 hover:bg-line;
+  }
+
+  .link {
+    @apply inline-flex min-h-11 items-center text-accent transition-colors duration-200 hover:text-accent-hover;
+  }
+
+  /* Controle segmentado: trilho cinza com a opção ativa em branco */
+  .segment {
+    @apply min-h-11 whitespace-nowrap rounded-full text-[15px] font-medium text-muted transition-colors duration-200 hover:text-text;
+  }
+
+  .segment[aria-pressed='true'],
+  .segment[aria-current='true'] {
+    @apply bg-white text-text shadow-[0_1px_4px_rgba(0,0,0,0.12)];
   }
 }

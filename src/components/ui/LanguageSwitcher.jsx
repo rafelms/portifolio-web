@@ -1,42 +1,27 @@
-import { useI18n } from '../../lib/i18n-context';
+import { useI18n } from '@/lib/i18n-context';
 
 const LANGUAGES = [
-  { code: 'pt', label: 'BR', flag: '/assets/brazil.svg', title: 'Português' },
-  { code: 'en', label: 'EN', flag: '/assets/usa.svg', title: 'English' },
+  { code: 'pt', label: 'PT', name: 'Português' },
+  { code: 'en', label: 'EN', name: 'English' },
 ];
 
 export default function LanguageSwitcher() {
-  const { locale, setLocale } = useI18n();
+  const { locale, setLocale, t } = useI18n();
 
   return (
-    <div
-      role="group"
-      aria-label="Idioma / Language"
-      className="flex items-center gap-0.5 rounded-full border border-line bg-surface p-1 shadow-soft"
-    >
-      {LANGUAGES.map(({ code, label, flag, title }) => {
-        const active = locale === code;
-        return (
-          <button
-            key={code}
-            type="button"
-            onClick={() => setLocale(code)}
-            aria-pressed={active}
-            title={title}
-            className={`flex min-h-[36px] items-center gap-1.5 rounded-full px-2.5 font-mono text-xs font-semibold tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-              active ? 'bg-primary text-on-primary' : 'text-muted hover:bg-subtle hover:text-text'
-            }`}
-          >
-            <img
-              src={flag}
-              alt=""
-              aria-hidden="true"
-              className={`h-4 w-4 rounded-full object-cover transition-opacity duration-200 ${active ? 'opacity-100' : 'opacity-70'}`}
-            />
-            {label}
-          </button>
-        );
-      })}
+    <div role="group" aria-label={t.nav.language} className="flex rounded-full bg-fill p-0.5">
+      {LANGUAGES.map(({ code, label, name }) => (
+        <button
+          key={code}
+          type="button"
+          title={name}
+          aria-pressed={locale === code}
+          onClick={() => setLocale(code)}
+          className="segment min-w-12"
+        >
+          {label}
+        </button>
+      ))}
     </div>
   );
 }
