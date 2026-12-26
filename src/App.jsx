@@ -3,6 +3,7 @@ import Home from '@/pages/Home';
 import ProjectDetails from '@/pages/ProjectDetails';
 import NotFound from '@/pages/NotFound';
 import Header from '@/components/layout/Header';
+import TabBar from '@/components/layout/TabBar';
 import Footer from '@/components/layout/Footer';
 import ScrollToTop from '@/components/utils/ScrollToTop';
 
@@ -27,6 +28,7 @@ function App() {
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <TabBar />
     </div>
   );
 }

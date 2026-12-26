@@ -11,7 +11,6 @@ Este projeto foi construido utilizando tecnologias modernas voltadas para perfor
 * **Tailwind CSS** para estilizacao e design system (tokens em `tailwind.config.js`)
 * **Framer Motion** para controle avancado de animacoes, microinteracoes e efeitos guiados pelo scroll
 * **Lucide React** para iconografia vetorial
-* **Radix UI** para componentes acessiveis (avatar e separador)
 * **Node.js** como ambiente de execucao e gerenciador de pacotes
 
 ## Arquitetura do Projeto
@@ -20,18 +19,19 @@ O frontend segue uma estrutura modular, limpa e baseada em componentes focados (
 
 * `public/` - Arquivos estaticos expostos diretamente (curriculos em PT e EN, favicon, imagem de perfil e prints dos projetos).
 * `src/components/layout/` - Secoes da pagina inicial e estrutura global.
-  * `Header.jsx`: Cabecalho fixo com navegacao entre as secoes e seletor de idioma.
-  * `Hero.jsx`: Secao inicial de apresentacao, com efeito de digitacao e situacao atual.
-  * `TechTicker.jsx`: Carrossel infinito de tecnologias.
-  * `About.jsx`: Resumo profissional e competencias agrupadas (Back-end, CI/CD, DevSecOps, IA etc.).
-  * `Timeline.jsx`: Linha do tempo vertical "Por onde passei", com experiencias, projetos e formacao.
-  * `ScrollShowcase.jsx`: Transicao com cartao em perspectiva que se endireita conforme a pagina desce.
+  * `Header.jsx` e `TabBar.jsx`: Navegacao no computador (topo) e no celular (barra inferior).
+  * `Hero.jsx`: Apresentacao, com o objeto 3D interativo.
+  * `ScrollShowcase.jsx`: Tablet em perspectiva que se endireita conforme a pagina desce.
   * `ProjectShowcase.jsx`: Vitrine de projetos em carrossel animado.
-  * `MultiAgent.jsx`: Bloco sobre desenvolvimento com times de agentes de IA (papeis e regras).
+  * `TechDock.jsx`: Dock de tecnologias; ao escolher uma, destaca os projetos em que ela foi usada.
+  * `Timeline.jsx`: Resumo de "Por onde passei".
+  * `About.jsx`: Resumo profissional e competencias agrupadas.
+  * `MultiAgent.jsx`: Bloco sobre desenvolvimento com times de agentes de IA.
   * `Footer.jsx`: Secao de contato e links uteis.
-* `src/components/ui/` - Componentes reutilizaveis (carrossel de projetos, animacao de scroll, cabecalho de secao, links sociais etc.).
+* `src/components/ui/` - Componentes reutilizaveis (`stack-object.jsx` com o objeto 3D em CSS, carrossel de projetos, listas, links de contato etc.).
 * `src/pages/` - Pagina inicial, pagina de detalhes de cada projeto (`/projetos/:slug`) e pagina 404.
 * `src/data/projects.ts` - Dados dos projetos, com os textos de cada idioma lado a lado.
+* `src/data/technologies.ts` - Tecnologias da dock e os projetos em que cada uma aparece. Ao criar um projeto, inclua-o aqui e adicione a miniatura em `public/assets/projects/thumbs/<slug>.webp`.
 * `src/locales/` - Dicionarios de traducao (`pt.js` e `en.js`). Todo texto visivel fica aqui: ao alterar um idioma, altere tambem o outro.
 
 ## Executando o Projeto Localmente
@@ -81,9 +81,9 @@ Este comando ira gerar uma pasta chamada `dist/`, contendo o bundle minificado, 
 
 A interface foi projetada para evadir formatos "genericos", focando em um tom rigorosamente profissional.
 
-* **Tema:** Claro, no estilo "papel e tinta": fundo papel quente (`#F6F5F1`), cartoes brancos e texto em tinta escura (`#17202B`).
-* **Paleta de Cores:** Acento em azul cobalto (`#2B48C9`) para destaques e links, e ambar (`#F2A65A`) apenas em detalhes decorativos. As cores sao usadas sempre pelos tokens do Tailwind, com contraste minimo de 4.5:1 para textos.
-* **Tipografia:** Space Grotesk para titulos e textos, e JetBrains Mono para rotulos, datas e tags, reforcando a identidade de desenvolvedor.
+* **Tema:** Claro e neutro, no estilo Apple: fundo branco, secoes alternadas em cinza claro (`#F5F5F7`) e texto em `#1D1D1F`.
+* **Paleta de Cores:** Um unico acento, azul cobalto (`#2B48C9`), reservado a botoes, links e selecao. As cores sao usadas pelos tokens do Tailwind, com contraste minimo de 4.5:1 para textos.
+* **Tipografia:** Inter em todos os textos.
 * **Idiomas:** Portugues e Ingles, com troca instantanea e preferencia salva no navegador.
 * **Animacoes:** Utilizadas com moderacao, servindo apenas para criar uma experiencia mais imersiva e direcionar a atencao do usuario. Todas respeitam a preferencia de movimento reduzido do sistema (`prefers-reduced-motion`).
 * **Responsividade e acessibilidade:** Layout testado em 375, 768, 1024 e 1440 px, com areas de toque de no minimo 44px, foco visivel na navegacao por teclado e textos alternativos nas imagens.

@@ -1,73 +1,40 @@
-import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import LanguageSwitcher from '../ui/LanguageSwitcher';
-import { useI18n } from '../../lib/i18n-context';
-
-const SECTIONS = ['about', 'experience', 'projects', 'contact'];
-
-function useScrolled(threshold = 8) {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > threshold);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [threshold]);
-  return scrolled;
-}
+import { Link } from 'react-router-dom';
+import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
+import { useI18n } from '@/lib/i18n-context';
+import { SECTIONS, useSectionNav } from '@/lib/use-section-nav';
 
 export default function Header() {
   const { t } = useI18n();
-  const { pathname } = useLocation();
-  const scrolled = useScrolled();
-  const onHome = pathname === '/';
-
-  // Na Home rola direto até a seção (funciona mesmo clicando no mesmo link duas vezes);
-  // nas demais páginas o Link leva a "/#secao" e o ScrollToTop cuida da rolagem.
-  function handleSectionClick(e, id) {
-    if (!onHome) return;
-    const el = document.getElementById(id);
-    if (!el) return;
-    e.preventDefault();
-    el.scrollIntoView({ behavior: 'smooth' });
-    window.history.replaceState(null, '', `#${id}`);
-  }
+  const { active, onHome, handleSectionClick } = useSectionNav();
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
-        scrolled ? 'border-b border-line bg-background/85 backdrop-blur-md' : 'border-b border-transparent bg-background'
-      }`}
-    >
-      <div className="container mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl backdrop-saturate-[1.8]">
+      <div className="page flex h-14 items-center justify-between gap-6">
         <Link
           to="/"
           aria-label={t.nav.home}
           onClick={(e) => {
-            if (onHome) {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-              window.history.replaceState(null, '', '/');
-            }
+            if (!onHome) return;
+            e.preventDefault();
+            window.scrollTo({ top: 0 });
+            window.history.replaceState(null, '', '/');
           }}
-          className="group flex min-h-11 min-w-11 items-center gap-2 rounded-md font-mono text-sm font-semibold text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex min-h-11 items-center whitespace-nowrap font-semibold tracking-[-0.01em]"
         >
-          <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-xs text-on-primary transition-colors duration-200 group-hover:bg-accent">
-            RM
-          </span>
-          <span className="hidden sm:inline">
-            rafael<span className="text-accent">.</span>menezes
-          </span>
+          Rafael Menezes
         </Link>
 
         <nav aria-label={t.nav.label} className="hidden md:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex gap-7 text-[15px]">
             {SECTIONS.map((id) => (
               <li key={id}>
                 <Link
                   to={`/#${id}`}
+                  aria-current={active === id ? 'true' : undefined}
                   onClick={(e) => handleSectionClick(e, id)}
-                  className="rounded-full px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider text-muted transition-colors duration-200 hover:bg-subtle hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className={`inline-flex min-h-11 items-center transition-colors duration-200 hover:text-text ${
+                    active === id ? 'font-medium text-text' : 'text-muted'
+                  }`}
                 >
                   {t.nav[id]}
                 </Link>
