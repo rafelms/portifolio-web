@@ -20,8 +20,6 @@ const Footer = () => {
         <div className="mt-8 flex flex-col items-center justify-center gap-5 sm:flex-row">
           <a
             href={CONTACT_EMAIL_URL}
-            target="_blank"
-            rel="noreferrer"
             className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 py-3 font-semibold text-on-primary shadow-lift transition-colors duration-200 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             <Mail size={18} aria-hidden="true" />

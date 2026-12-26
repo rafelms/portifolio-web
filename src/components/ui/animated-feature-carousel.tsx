@@ -37,7 +37,7 @@ export interface FeatureCarouselItem {
   /** Primeira imagem é a principal; a segunda (opcional) entra sobreposta */
   images: string[]
   tags?: string[]
-  badge?: { label: string; tone: "live" | "soon" }
+  badge?: { label: string; tone: "live" | "soon" | "code" }
 }
 
 export interface FeatureCarouselLabels {
@@ -65,6 +65,7 @@ const SWIPE_THRESHOLD = 50
 const BADGE_TONES = {
   live: "bg-emerald-50 text-emerald-700 border-emerald-600/25",
   soon: "bg-amber-50 text-amber-800 border-amber-600/25",
+  code: "bg-accent-soft text-accent border-accent/25",
 } as const
 
 // Composições alternadas para dar ritmo visual entre os slides
