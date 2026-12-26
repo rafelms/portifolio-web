@@ -81,8 +81,8 @@ Este comando ira gerar uma pasta chamada `dist/`, contendo o bundle minificado, 
 
 A interface foi projetada para evadir formatos "genericos", focando em um tom rigorosamente profissional.
 
-* **Tema:** Claro e neutro, no estilo Apple: fundo branco, secoes alternadas em cinza claro (`#F5F5F7`) e texto em `#1D1D1F`.
-* **Paleta de Cores:** Um unico acento, azul cobalto (`#2B48C9`), reservado a botoes, links e selecao. As cores sao usadas pelos tokens do Tailwind, com contraste minimo de 4.5:1 para textos.
+* **Tema:** Escuro por padrao, com botao de sol/lua no cabecalho para o tema claro. A escolha fica salva no navegador, e a troca se abre em circulo a partir do botao (`ThemeProvider.jsx`).
+* **Paleta de Cores:** Fundo preto (ou branco), texto neutro e um unico acento azul, reservado a botoes, links e selecao. As cores dos dois temas ficam em variaveis no `src/index.css` e sao usadas pelos tokens do Tailwind, com contraste minimo de 4.5:1 para textos.
 * **Tipografia:** Inter em todos os textos.
 * **Idiomas:** Portugues e Ingles, com troca instantanea e preferencia salva no navegador.
 * **Animacoes:** Utilizadas com moderacao, servindo apenas para criar uma experiencia mais imersiva e direcionar a atencao do usuario. Todas respeitam a preferencia de movimento reduzido do sistema (`prefers-reduced-motion`).

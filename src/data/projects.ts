@@ -282,6 +282,18 @@ function localize({ text, testimonial, ...project }: ProjectSource, locale: Loca
   };
 }
 
+// Capas claras que têm uma versão "-dark"
+const DARK_VARIANTS = new Set([
+  "/assets/projects/edurag/edurag-fluxo.png",
+  "/assets/projects/voice-ai-budgeting/voice-ai-fluxo.png",
+  "/assets/projects/thumbs/edurag.webp",
+  "/assets/projects/thumbs/voice-ai-budgeting.webp",
+]);
+
+export function themedImage(src: string, theme: "dark" | "light"): string {
+  return theme === "dark" && DARK_VARIANTS.has(src) ? src.replace(/(\.\w+)$/, "-dark$1") : src;
+}
+
 /** Nome curto para navegação: "Commit Engenharia e Energia" → "Commit Engenharia" */
 export function shortTitle(title: string): string {
   return title.replace(/\s*\(.*\)$/, "").replace(/\s+(e|and)\s+.*$/, "");

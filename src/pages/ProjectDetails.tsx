@@ -2,8 +2,9 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { ChevronLeft, X } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import RowList from "@/components/ui/row-list";
-import { getProjects } from "@/data/projects";
+import { getProjects, themedImage } from "@/data/projects";
 import { useI18n } from "@/lib/i18n-context";
+import { useTheme } from "@/lib/theme-context";
 
 function ImageDialog({ src, label, closeLabel, onClose }: {
   src: string;
@@ -34,12 +35,12 @@ function ImageDialog({ src, label, closeLabel, onClose }: {
       onClick={(e) => {
         if (!(e.target instanceof HTMLImageElement)) onClose();
       }}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none place-items-center bg-white/95 p-4 pt-20 backdrop:bg-transparent open:grid md:p-16"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none place-items-center bg-background/95 p-4 pt-20 backdrop:bg-transparent open:grid md:p-16"
     >
       <button type="button" onClick={onClose} aria-label={closeLabel} className="button-icon absolute right-4 top-4 md:right-6 md:top-6">
         <X size={20} aria-hidden="true" />
       </button>
-      <img src={src} alt={label} className="max-h-full min-h-0 max-w-full rounded-2xl object-contain shadow-[0_0_0_1px_rgba(0,0,0,0.08)]" />
+      <img src={src} alt={label} className="max-h-full min-h-0 max-w-full rounded-2xl object-contain shadow-[0_0_0_1px_var(--hairline)]" />
     </dialog>
   );
 }
@@ -47,6 +48,7 @@ function ImageDialog({ src, label, closeLabel, onClose }: {
 export default function ProjectDetails() {
   const { slug } = useParams();
   const { t, locale } = useI18n();
+  const { theme } = useTheme();
   const [openImage, setOpenImage] = useState<number | null>(null);
 
   const projects = getProjects(locale);
@@ -58,7 +60,8 @@ export default function ProjectDetails() {
   const d = t.projectDetails;
   const nextProject = projects[(index + 1) % projects.length];
   const imageAlt = (i: number) => `${d.screenshot} ${i + 1}, ${project.title}`;
-  const [cover, ...others] = project.gallery;
+  const gallery = project.gallery.map((src) => themedImage(src, theme));
+  const [cover, ...others] = gallery;
   const action = project.link
     ? { href: project.link, label: d.accessProject }
     : project.repo
@@ -84,7 +87,7 @@ export default function ProjectDetails() {
       <div className="bg-surface py-10 md:py-16">
         <div className="page">
           <button type="button" onClick={() => setOpenImage(0)} aria-label={`${d.openImage}: ${imageAlt(0)}`} className="block w-full cursor-zoom-in rounded-3xl">
-            <img src={cover} alt="" className="w-full rounded-2xl shadow-[0_30px_60px_-30px_rgba(0,0,0,0.25)] md:rounded-3xl" />
+            <img src={cover} alt="" className="w-full rounded-2xl shadow-[0_0_0_1px_var(--hairline),0_30px_60px_-30px_rgba(0,0,0,0.25)] md:rounded-3xl" />
           </button>
         </div>
       </div>
@@ -123,7 +126,7 @@ export default function ProjectDetails() {
                 src={src}
                 alt=""
                 loading="lazy"
-                className="aspect-[16/10] w-full rounded-[20px] object-cover object-top shadow-[0_0_0_1px_rgba(0,0,0,0.08)]"
+                className="aspect-[16/10] w-full rounded-[20px] object-cover object-top shadow-[0_0_0_1px_var(--hairline)]"
               />
             </button>
           ))}
@@ -160,7 +163,7 @@ export default function ProjectDetails() {
 
       {openImage !== null && (
         <ImageDialog
-          src={project.gallery[openImage]}
+          src={gallery[openImage]}
           label={imageAlt(openImage)}
           closeLabel={d.closeImage}
           onClose={() => setOpenImage(null)}

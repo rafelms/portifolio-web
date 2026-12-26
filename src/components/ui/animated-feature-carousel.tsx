@@ -132,8 +132,8 @@ function StageImage({ src, alt, className, fromX, overlay = false }: {
         className={clsx(
           "aspect-[16/10] w-full select-none object-cover object-top",
           overlay
-            ? "rounded-xl shadow-[0_0_0_5px_#fff,0_20px_40px_-16px_rgba(0,0,0,0.35)]"
-            : "rounded-2xl shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_20px_40px_-20px_rgba(0,0,0,0.3)]"
+            ? "rounded-xl shadow-[0_0_0_5px_rgb(var(--card)),0_20px_40px_-16px_rgba(0,0,0,0.35)]"
+            : "rounded-2xl shadow-[0_0_0_1px_var(--hairline),0_20px_40px_-20px_rgba(0,0,0,0.3)]"
         )}
       />
     </div>
@@ -193,7 +193,7 @@ function StepsNav({ items, current, progress, onChange }: {
               {isCurrent && (
                 <motion.span
                   aria-hidden
-                  className="absolute inset-x-4 bottom-1.5 h-0.5 origin-left rounded-full bg-accent"
+                  className="absolute inset-x-4 bottom-1.5 h-0.5 origin-left rounded-full bg-button"
                   style={{ scaleX: progress }}
                 />
               )}
@@ -261,7 +261,7 @@ export function FeatureCarousel({ items, labels, className }: FeatureCarouselPro
           onPointerUp={handlePointerUp}
           onPointerCancel={() => { swipeStart.current = null }}
           draggable={false}
-          className="group block touch-pan-y overflow-hidden rounded-[32px] bg-white"
+          className="group block touch-pan-y overflow-hidden rounded-[32px] bg-card"
         >
           <div
             aria-live={paused ? "polite" : "off"}
@@ -291,7 +291,7 @@ export function FeatureCarousel({ items, labels, className }: FeatureCarouselPro
                 <motion.p custom={3} variants={textVariants} className="mt-3.5 text-[15px] text-muted">
                   {item.tags.join(", ")}
                 </motion.p>
-                <motion.span custom={4} variants={textVariants} className="button-primary mt-6 group-hover:bg-accent-hover">
+                <motion.span custom={4} variants={textVariants} className="button-primary mt-6 group-hover:bg-button-hover">
                   {labels.cta}
                 </motion.span>
               </motion.div>

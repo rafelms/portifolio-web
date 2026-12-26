@@ -18,7 +18,7 @@ const About = () => {
         </div>
         <div>
           <h3 className="sr-only">{a.skillsTitle}</h3>
-          <RowList className="bg-white" rows={a.skills.map(({ title, items }) => ({ title, text: items.join(', ') }))} />
+          <RowList className="bg-card" rows={a.skills.map(({ title, items }) => ({ title, text: items.join(', ') }))} />
         </div>
       </div>
     </section>

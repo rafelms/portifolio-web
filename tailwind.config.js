@@ -1,3 +1,6 @@
+// Cores definidas em src/index.css, uma versão por tema
+const color = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -7,16 +10,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Tema claro neutro; o cobalto aparece só em botões, links e seleção.
-        background: '#FFFFFF',
-        surface: '#F5F5F7', // Seções alternadas e caixas
-        fill: '#E8E8ED', // Trilhos e botões secundários
-        line: '#D2D2D7', // Divisores
-        text: '#1D1D1F',
-        muted: '#5F5F64', // Texto secundário (5:1 ou mais sobre fill)
-        accent: '#2B48C9',
-        'accent-hover': '#1E37A6',
-        device: '#1D1D1F', // Moldura do tablet
+        background: color('background'),
+        surface: color('surface'), // Seções alternadas e caixas
+        card: color('card'), // Cartões sobre surface e placas do objeto 3D
+        fill: color('fill'), // Trilhos e botões secundários
+        tile: color('tile'), // Ícones da dock
+        line: color('line'), // Divisores
+        device: color('device'), // Moldura do tablet
+        text: color('text'),
+        muted: color('muted'), // Texto secundário
+        accent: color('accent'), // Links e ícones
+        'accent-hover': color('accent-hover'),
+        button: color('button'),
+        'button-hover': color('button-hover'),
+        selected: color('selected'), // Opção ativa dos controles segmentados
+        'on-selected': color('on-selected'),
+        success: color('success'),
       },
       fontFamily: {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],

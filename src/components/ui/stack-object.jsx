@@ -33,7 +33,7 @@ function LayerContent({ id, s }) {
   if (id === 'delivery') {
     return [s.tests, 'gitleaks', 'Semgrep', 'Trivy'].map((name) => (
       <div key={name} className="flex items-center gap-3 py-2 text-lg font-medium">
-        <Check size={20} strokeWidth={3} className="text-[#1B7F3B]" />
+        <Check size={20} strokeWidth={3} className="text-success" />
         {name}
       </div>
     ));
@@ -41,7 +41,7 @@ function LayerContent({ id, s }) {
   return (
     <>
       <div className="rounded-2xl bg-surface px-[18px] py-3.5 text-lg">{s.question}</div>
-      <div className="mt-3.5 rounded-2xl bg-accent px-[18px] py-4 text-lg leading-[1.4] text-white">
+      <div className="mt-3.5 rounded-2xl bg-button px-[18px] py-4 text-lg leading-[1.4] text-white">
         {s.answer}
         <strong className="block font-semibold">{s.source}</strong>
       </div>
@@ -163,7 +163,7 @@ export default function StackObject() {
           if (!e.currentTarget.hasPointerCapture(e.pointerId)) cancelDrag();
         }}
         className="grid h-[clamp(440px,46vw,600px)] cursor-grab touch-pan-y select-none place-items-center active:cursor-grabbing"
-        style={{ perspective: 1800 }}
+        style={{ perspective: 1800, background: 'radial-gradient(closest-side, var(--glow), transparent)' }}
       >
         <div
           ref={scene}
@@ -172,7 +172,7 @@ export default function StackObject() {
         >
           {LAYERS.map((id, i) => {
             const active = selected === i;
-            const edge = active ? '#2B48C9' : '#C9C9D1';
+            const edge = `rgb(var(--${active ? 'ring' : 'edge'}))`;
             const height = (i - 1.5) * (open ? 96 : 20) + (selected >= 0 && i > selected ? 120 : 0);
             return (
               <div
@@ -189,7 +189,7 @@ export default function StackObject() {
                 ))}
                 <div
                   data-layer={i}
-                  className="absolute inset-0 cursor-pointer rounded-[26px] bg-white px-7 py-6"
+                  className="absolute inset-0 cursor-pointer rounded-[26px] bg-card px-7 py-6"
                   style={{ boxShadow: `inset 0 0 0 1px ${edge}` }}
                 >
                   <div className="mb-3 text-2xl font-semibold leading-tight tracking-[-0.02em]">{s.layers[id].name}</div>

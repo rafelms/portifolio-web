@@ -7,6 +7,8 @@ export const en = {
     about: "About",
     contact: "Contact",
     language: "Language",
+    lightTheme: "Switch to light theme",
+    darkTheme: "Switch to dark theme",
   },
   hero: {
     role: "Junior Fullstack Developer focused on Java back-end.",

@@ -3,6 +3,8 @@ export interface Technology {
   id: string;
   name: string;
   icon: string;
+  /** Logo escuro, que fica branco no tema escuro */
+  mono?: boolean;
   projects: string[];
 }
 
@@ -20,7 +22,7 @@ export const technologies: Technology[] = [
   { id: "docker", name: "Docker", icon: "/tech-icons/docker-svgrepo-com.svg", projects: ["edurag", "bendito-doce"] },
   { id: "actions", name: "GitHub Actions", icon: "/tech-icons/github-color-svgrepo-com.svg", projects: ["edurag", "certifica"] },
   { id: "terraform", name: "Terraform", icon: "/tech-icons/terraform.svg", projects: ["edurag"] },
-  { id: "aws", name: "AWS", icon: "/tech-icons/aws.svg", projects: ["edurag"] },
+  { id: "aws", name: "AWS", icon: "/tech-icons/aws.svg", mono: true, projects: ["edurag"] },
   { id: "git", name: "Git", icon: "/tech-icons/git-svgrepo-com.svg", projects: ALL },
-  { id: "linux", name: "Linux", icon: "/tech-icons/linux-simpleicons.svg", projects: ["edurag", "certifica"] },
+  { id: "linux", name: "Linux", icon: "/tech-icons/linux-simpleicons.svg", mono: true, projects: ["edurag", "certifica"] },
 ];
