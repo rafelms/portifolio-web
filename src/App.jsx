@@ -5,7 +5,6 @@ import NotFound from '@/pages/NotFound';
 import Header from '@/components/layout/Header';
 import TabBar from '@/components/layout/TabBar';
 import Footer from '@/components/layout/Footer';
-import { PixelCursorTrail } from '@/components/ui/pixel-trail';
 import ScrollToTop from '@/components/utils/ScrollToTop';
 
 function MainLayout() {
@@ -30,7 +29,6 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <TabBar />
-      <PixelCursorTrail />
     </div>
   );
 }
