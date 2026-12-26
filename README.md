@@ -27,6 +27,7 @@ O frontend segue uma estrutura modular, limpa e baseada em componentes focados (
   * `Timeline.jsx`: Linha do tempo vertical "Por onde passei", com experiencias, projetos e formacao.
   * `ScrollShowcase.jsx`: Transicao com cartao em perspectiva que se endireita conforme a pagina desce.
   * `ProjectShowcase.jsx`: Vitrine de projetos em carrossel animado.
+  * `MultiAgent.jsx`: Bloco sobre desenvolvimento com times de agentes de IA (papeis e regras).
   * `Footer.jsx`: Secao de contato e links uteis.
 * `src/components/ui/` - Componentes reutilizaveis (carrossel de projetos, animacao de scroll, cabecalho de secao, links sociais etc.).
 * `src/pages/` - Pagina inicial, pagina de detalhes de cada projeto (`/projetos/:slug`) e pagina 404.

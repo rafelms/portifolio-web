@@ -16,9 +16,11 @@ export interface Project {
   category: string;
   description: string;
   link?: string;
+  /** Repositório público do código */
+  repo?: string;
   tags: string[];
   image: string;
-  status: "live" | "coming_soon";
+  status: "live" | "coming_soon" | "open_source";
   role: "Frontend" | "Backend" | "Fullstack";
   period: string;
   problem: string;
@@ -72,6 +74,60 @@ const projects: ProjectSource[] = [
         period: "2026 - currently",
         problem: "In the 1st round of Brazil's 2026 elections, 33.4 million Brazilians (21.08% of the electorate) did not vote, the highest abstention rate in a first round of a general election since 1998. Many people look at politics with a \"whatever\" or \"I'll see later\" attitude, not knowing where to start and pushed away by jargon and partisan content.",
         solution: "I developed a SPA in React + TypeScript, styled with Tailwind CSS in a neo-brutalist identity with dark mode and a scroll-driven animated opening (\"getting off the fence\"). All scoring logic was written in TypeScript: the 18 statements are split into thematic blocks (economy, society, trade and international relations) and the answers produce a position on a -36 to +36 scale, which places the user on one of 5 sides (left, center-left, center, center-right and right), with a per-block breakdown. The platform also features a contextual glossary for difficult words, a comparison section between the sides with criticisms and practical examples, and 99 academic, institutional and journalistic sources. There is no backend or data collection: answers stay only in the user's browser, and the project has no ties to parties, candidates or governments.",
+      },
+    },
+  },
+  {
+    slug: "edurag",
+    repo: "https://github.com/rafelms/EduRAG",
+    tags: ["Python", "FastAPI", "PostgreSQL", "pgvector", "GitHub Actions", "Terraform"],
+    image: "/assets/projects/edurag/edurag-fluxo.png",
+    status: "open_source",
+    role: "Fullstack",
+    gallery: ["/assets/projects/edurag/edurag-fluxo.png"],
+    text: {
+      pt: {
+        title: "EduRAG",
+        category: "IA Aplicada · RAG",
+        description: "API RAG em FastAPI que responde perguntas sobre PDFs educacionais citando a página da fonte, com PostgreSQL + pgvector e pipeline DevSecOps no GitHub Actions.",
+        period: "Outubro/2026 - atualmente",
+        problem: "Editais, regulamentos e materiais de curso são longos, e achar uma informação específica neles toma tempo. Uma resposta gerada por IA só ajuda se for possível conferir de onde ela saiu.",
+        solution: "Desenvolvi uma API em FastAPI que indexa os PDFs no PostgreSQL com pgvector e responde citando a página. Se nenhum trecho for parecido o bastante com a pergunta, ela avisa que não encontrou a informação, sem chamar o modelo. Os embeddings rodam localmente no Ollama, e as respostas vêm do Ollama ou do Claude. No GitHub Actions, todo Pull Request passa por testes, gitleaks (segredos), Semgrep (SAST) e Trivy (dependências e imagens). A infraestrutura na AWS é escrita em Terraform. Em andamento: deploy na AWS e observabilidade com Prometheus + Grafana.",
+      },
+      en: {
+        title: "EduRAG",
+        category: "Applied AI · RAG",
+        description: "RAG API in FastAPI that answers questions about educational PDFs and cites the source page, with PostgreSQL + pgvector and a DevSecOps pipeline on GitHub Actions.",
+        period: "October/2026 - currently",
+        problem: "Public notices, regulations and course materials are long, and finding one specific piece of information in them takes time. An AI-generated answer only helps if you can check where it came from.",
+        solution: "I developed a FastAPI API that indexes the PDFs in PostgreSQL with pgvector and cites the page in each answer. If no passage is similar enough to the question, it says the information was not found, without calling the model. Embeddings run locally on Ollama, and answers come from Ollama or Claude. On GitHub Actions, every Pull Request goes through tests, gitleaks (secrets), Semgrep (SAST) and Trivy (dependencies and images). The AWS infrastructure is written in Terraform. In progress: deployment to AWS and observability with Prometheus + Grafana.",
+      },
+    },
+  },
+  {
+    slug: "voice-ai-budgeting",
+    repo: "https://github.com/rafelms/projeto-voice-ai",
+    tags: ["Java 25", "Spring Boot 4", "Spring AI", "Google Gemini"],
+    image: "/assets/projects/voice-ai-budgeting/voice-ai-fluxo.png",
+    status: "open_source",
+    role: "Backend",
+    gallery: ["/assets/projects/voice-ai-budgeting/voice-ai-fluxo.png"],
+    text: {
+      pt: {
+        title: "Voice AI Budgeting",
+        category: "IA Aplicada · Voz",
+        description: "Assistente financeiro por voz em Java 25 e Spring Boot 4: o Gemini entende o áudio, registra receitas e despesas por tool calling e a resposta volta em áudio.",
+        period: "Agosto/2026",
+        problem: "Anotar cada gasto à mão é um hábito difícil de manter. A proposta foi controlar as finanças pessoais apenas falando, sem formulários.",
+        solution: "A API recebe um áudio e o envia direto ao Gemini pelo Spring AI, sem uma etapa separada de transcrição. O modelo interpreta o pedido e, por tool calling, escolhe a ferramenta Java que registra a transação ou consulta o saldo no banco com Spring Data JPA. A resposta é convertida em áudio em português e devolvida em MP3. O projeto foi desenvolvido como parte de um desafio técnico.",
+      },
+      en: {
+        title: "Voice AI Budgeting",
+        category: "Applied AI · Voice",
+        description: "Voice-driven finance assistant in Java 25 and Spring Boot 4: Gemini understands the audio, records income and expenses through tool calling, and the reply comes back as audio.",
+        period: "August/2026",
+        problem: "Writing down every expense by hand is a hard habit to keep. The idea was to manage personal finances just by speaking, with no forms.",
+        solution: "The API receives an audio file and sends it straight to Gemini through Spring AI, with no separate transcription step. The model interprets the request and, through tool calling, picks the Java tool that records the transaction or checks the balance in the database with Spring Data JPA. The reply is converted to Portuguese audio and returned as an MP3. The project was developed as part of a technical challenge.",
       },
     },
   },
@@ -177,7 +233,7 @@ const projects: ProjectSource[] = [
         description: "API REST stateless responsável por processar regras de negócio relacionadas à submissão, análise e aprovação de certificados, para a progressão de servidores da área da educação da SEDUC-TO.",
         period: "Fevereiro/2026 - atualmente",
         problem: "O processo manual de validação de certificados para progressão de milhares de servidores da educação era moroso, propenso a erros e carecia de uma trilha de auditoria clara.",
-        solution: "O sistema lida com alta carga e garante a integridade dos dados no PostgreSQL. Fui o responsável individual pela esteira de CI/CD com GitHub Actions (build, testes automatizados e validações antes da integração do código), pelas diretrizes de segurança e de desenvolvimento com verificações automatizadas (DevSecOps) e pela observabilidade da aplicação, com logs estruturados e monitoramento que apoiam o diagnóstico de falhas. Também atuo na manutenção ativa, na refatoração arquitetural e na implementação de novas funcionalidades, garantindo que o ciclo de vida do sistema se mantenha saudável, seguro e pronto para absorver novas demandas sem indisponibilidades.",
+        solution: "O sistema lida com alta carga e garante a integridade dos dados no PostgreSQL. Fui o responsável individual pela esteira de CI/CD com GitHub Actions (build, testes automatizados e validações antes da integração do código) e pelas diretrizes de segurança e de desenvolvimento com verificações automatizadas (DevSecOps). A observabilidade está em andamento, com logs estruturados e monitoramento para apoiar o diagnóstico de falhas. Também atuo na manutenção ativa, na refatoração arquitetural e na implementação de novas funcionalidades, garantindo que o ciclo de vida do sistema se mantenha saudável, seguro e pronto para absorver novas demandas sem indisponibilidades.",
       },
       en: {
         title: "Certifica",
@@ -185,7 +241,7 @@ const projects: ProjectSource[] = [
         description: "Stateless REST API responsible for processing business rules related to the submission, analysis, and approval of certificates for the progression of education servers at SEDUC-TO.",
         period: "February/2026 - currently",
         problem: "The manual process of validating certificates for the progression of thousands of education servers was slow, prone to errors, and lacked a clear audit trail.",
-        solution: "The system handles high loads and ensures data integrity in PostgreSQL. I was solely responsible for the CI/CD pipeline with GitHub Actions (build, automated tests and validations before code integration), for the security and development guidelines with automated checks (DevSecOps), and for the application's observability, with structured logs and monitoring that support failure diagnosis. I also work on active maintenance, architectural refactoring and the implementation of new features, ensuring that the system's lifecycle remains healthy, secure, and ready to absorb new demands without downtime.",
+        solution: "The system handles high loads and ensures data integrity in PostgreSQL. I was solely responsible for the CI/CD pipeline with GitHub Actions (build, automated tests and validations before code integration) and for the security and development guidelines with automated checks (DevSecOps). Observability is in progress, with structured logs and monitoring to support failure diagnosis. I also work on active maintenance, architectural refactoring and the implementation of new features, ensuring that the system's lifecycle remains healthy, secure, and ready to absorb new demands without downtime.",
       },
     },
   },

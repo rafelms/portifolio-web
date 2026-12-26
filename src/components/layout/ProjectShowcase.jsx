@@ -19,10 +19,11 @@ const ProjectShowcase = () => {
         href: `/projetos/${project.slug}`,
         images: [project.image, ...project.gallery.filter((src) => src !== project.image)].slice(0, 2),
         tags: project.tags,
-        badge:
-          project.status === 'live'
-            ? { label: t.showcase.badges.live, tone: 'live' }
-            : { label: t.showcase.badges.comingSoon, tone: 'soon' },
+        badge: {
+          live: { label: t.showcase.badges.live, tone: 'live' },
+          coming_soon: { label: t.showcase.badges.comingSoon, tone: 'soon' },
+          open_source: { label: t.showcase.badges.openSource, tone: 'code' },
+        }[project.status],
       })),
     [locale, t]
   );

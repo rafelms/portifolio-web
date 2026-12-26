@@ -23,10 +23,10 @@ export const pt = {
     title: "Back-end sólido, entrega automatizada e segura.",
     paragraphs: [
       "Sou desenvolvedor Java no Governo do Estado do Tocantins, construindo e sustentando sistemas governamentais com Spring Boot, Spring Security, Hibernate/JPA e APIs RESTful sobre PostgreSQL e MySQL.",
-      "No sistema Certifica, fui o responsável individual pela esteira de CI/CD e pelo DevSecOps: build, testes e verificações de segurança automatizadas no GitHub Actions, diretrizes de desenvolvimento e observabilidade com logs estruturados.",
+      "No sistema Certifica, fui o responsável individual pela esteira de CI/CD e pelo DevSecOps: build, testes e verificações de segurança automatizadas no GitHub Actions e diretrizes de desenvolvimento. A observabilidade está em andamento, com logs estruturados e monitoramento.",
       "Também crio interfaces com React e TypeScript, estudo IA aplicada (Spring AI, RAG e embeddings) e uso Claude Code com SDD no dia a dia. Aplico Clean Code e SOLID e documento o que construo.",
     ],
-    facts: ["Palmas, TO", "Inglês avançado", "IFTO · Sistemas para Internet"],
+    facts: ["Palmas, TO", "Inglês intermediário (B1)", "IFTO · Sistemas para Internet"],
     skillsTitle: "Competências",
     skills: [
       {
@@ -78,10 +78,11 @@ export const pt = {
   },
   showcase: {
     title: "Projetos & Atuação",
-    subtitle: "Uma seleção de sistemas governamentais robustos e plataformas web institucionais de alto desempenho.",
+    subtitle: "Uma seleção de sistemas governamentais, plataformas web e projetos de IA aplicada.",
     badges: {
       live: "Live",
-      comingSoon: "Em Breve"
+      comingSoon: "Em Breve",
+      openSource: "No GitHub"
     },
     carousel: {
       cta: "Ver projeto",
@@ -91,6 +92,24 @@ export const pt = {
       play: "Retomar rotação automática",
       navigation: "Carrossel de projetos"
     }
+  },
+  multiAgent: {
+    eyebrow: "Desenvolvimento multiagente",
+    title: "Times de agentes de IA, com decisão humana.",
+    description: "Organizo times de agentes de IA no back-end e no front-end. Cada agente tem um papel separado e limites claros sobre o que pode fazer.",
+    rolesTitle: "Papéis dos agentes",
+    roles: [
+      { id: "supervisor", name: "Supervisor", description: "Planeja e divide o trabalho em tarefas com critérios de aceite." },
+      { id: "developer", name: "Desenvolvedor", description: "Implementa a tarefa, com testes." },
+      { id: "qa", name: "QA", tag: "só leitura", description: "Valida padrões e segurança, sem alterar o código." },
+      { id: "searcher", name: "Buscador", description: "Localiza informações com um modelo leve, para poupar contexto." },
+      { id: "messenger", name: "Mensageiro", description: "Avisa a outra equipe das mudanças no contrato OpenAPI." },
+    ],
+    rulesTitle: "Regras do processo",
+    rules: [
+      { id: "docs", title: "Documentação como fonte da verdade", description: "Os agentes seguem o que está documentado, não suposições." },
+      { id: "approval", title: "Aprovação humana", description: "Commit, PR e merge só acontecem depois da minha aprovação." },
+    ],
   },
   timeline: {
     eyebrow: "Trajetória",
@@ -112,11 +131,11 @@ export const pt = {
           "Testes unitários e de integração com JUnit e Mockito, controle de acesso por perfis (RBAC com Spring Security) e deploy em servidor Linux.",
         ],
         highlight: {
-          title: "Projeto Certifica · CI/CD, DevSecOps e observabilidade",
+          title: "Projeto Certifica · CI/CD e DevSecOps",
           bullets: [
             "Implementei, de forma individual, a esteira de CI/CD com GitHub Actions: build, testes automatizados e validações antes da integração do código.",
             "Defini diretrizes de segurança e de desenvolvimento, com verificações de segurança automatizadas na esteira.",
-            "Estruturei a observabilidade da aplicação (logs estruturados e monitoramento), apoiando o diagnóstico de falhas e a sustentação do sistema.",
+            "Observabilidade em andamento: logs estruturados e monitoramento, para apoiar o diagnóstico de falhas.",
           ],
         },
         tags: ["Java", "Spring Boot", "Spring Security", "PostgreSQL", "GitHub Actions", "Docker", "React"],
@@ -143,7 +162,7 @@ export const pt = {
         org: "IFTO",
         orgFull: "Instituto Federal do Tocantins",
         role: "Tecnologia em Sistemas para Internet",
-        period: "Set 2024 · Jan 2028 (previsão)",
+        period: "Set 2024 · Jun 2028 (previsão)",
         bullets: [
           "Aprofundamento acadêmico e técnico em desenvolvimento web, arquitetura e engenharia de software.",
         ],
@@ -170,6 +189,7 @@ export const pt = {
     role: "Atuação:",
     period: "Período:",
     accessProject: "Acessar Projeto",
+    viewRepo: "Ver no GitHub",
     problem: "O Problema",
     solution: "A Solução e Intuito",
     nextProject: "Próximo Projeto:",

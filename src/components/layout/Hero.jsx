@@ -99,7 +99,7 @@ const Hero = () => {
           >
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <a
-                href={locale === 'en' ? '/assets/resume-rafael-menezes-english.pdf' : '/assets/Currículo Profissional.pdf'}
+                href={locale === 'en' ? '/assets/Resume_Rafael_Menezes_Full_Stack_Developer_EN.pdf' : '/assets/Curriculo_Rafael_Menezes_Fullstack.pdf'}
                 download
                 className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 font-semibold text-on-primary shadow-lift transition-colors duration-200 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >

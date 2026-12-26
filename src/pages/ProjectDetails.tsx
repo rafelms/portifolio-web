@@ -84,6 +84,11 @@ export default function ProjectDetails() {
             {t.projectDetails.accessProject} <ExternalLink className="w-4 h-4 ml-2"/>
           </a>
         )}
+        {project.repo && (
+          <a href={project.repo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center w-full sm:w-auto bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded-full font-semibold transition-colors text-sm md:text-base">
+            {t.projectDetails.viewRepo} <ExternalLink className="w-4 h-4 ml-2" aria-hidden="true" />
+          </a>
+        )}
       </header>
 
       {/* Galeria e Descrição */}

@@ -23,10 +23,10 @@ export const en = {
     title: "Solid back-end, automated and secure delivery.",
     paragraphs: [
       "I'm a Java developer at the Government of the State of Tocantins, building and maintaining government systems with Spring Boot, Spring Security, Hibernate/JPA and RESTful APIs on top of PostgreSQL and MySQL.",
-      "On the Certifica system, I was solely responsible for the CI/CD pipeline and DevSecOps: build, tests and automated security checks on GitHub Actions, development guidelines, and observability with structured logs.",
+      "On the Certifica system, I was solely responsible for the CI/CD pipeline and DevSecOps: build, tests and automated security checks on GitHub Actions, plus development guidelines. Observability is in progress, with structured logs and monitoring.",
       "I also build interfaces with React and TypeScript, study applied AI (Spring AI, RAG and embeddings) and use Claude Code with SDD every day. I apply Clean Code and SOLID and document what I build.",
     ],
-    facts: ["Palmas, TO", "Advanced English", "IFTO · Internet Systems"],
+    facts: ["Palmas, TO", "Intermediate English (B1)", "IFTO · Internet Systems"],
     skillsTitle: "Skills",
     skills: [
       {
@@ -78,10 +78,11 @@ export const en = {
   },
   showcase: {
     title: "Projects & Experience",
-    subtitle: "A selection of robust government systems and high-performance institutional web platforms.",
+    subtitle: "A selection of government systems, web platforms and applied AI projects.",
     badges: {
       live: "Live",
-      comingSoon: "Coming Soon"
+      comingSoon: "Coming Soon",
+      openSource: "On GitHub"
     },
     carousel: {
       cta: "View project",
@@ -91,6 +92,24 @@ export const en = {
       play: "Resume auto-rotation",
       navigation: "Projects carousel"
     }
+  },
+  multiAgent: {
+    eyebrow: "Multi-agent development",
+    title: "Teams of AI agents, with human decisions.",
+    description: "I organize teams of AI agents on the back-end and the front-end. Each agent has a separate role and clear limits on what it can do.",
+    rolesTitle: "Agent roles",
+    roles: [
+      { id: "supervisor", name: "Supervisor", description: "Plans and splits the work into tasks with acceptance criteria." },
+      { id: "developer", name: "Developer", description: "Implements the task, with tests." },
+      { id: "qa", name: "QA", tag: "read-only", description: "Checks standards and security, without changing the code." },
+      { id: "searcher", name: "Searcher", description: "Finds information with a lighter model, to save context." },
+      { id: "messenger", name: "Messenger", description: "Tells the other team about OpenAPI contract changes." },
+    ],
+    rulesTitle: "Process rules",
+    rules: [
+      { id: "docs", title: "Documentation as the source of truth", description: "Agents follow what is documented, not assumptions." },
+      { id: "approval", title: "Human approval", description: "Commits, PRs and merges only happen after I approve them." },
+    ],
   },
   timeline: {
     eyebrow: "Journey",
@@ -112,11 +131,11 @@ export const en = {
           "Unit and integration tests with JUnit and Mockito, role-based access control (RBAC with Spring Security) and deployment on a Linux server.",
         ],
         highlight: {
-          title: "Certifica project · CI/CD, DevSecOps and observability",
+          title: "Certifica project · CI/CD and DevSecOps",
           bullets: [
             "Single-handedly implemented the CI/CD pipeline with GitHub Actions: build, automated tests and validations before code integration.",
             "Defined security and development guidelines, with automated security checks in the pipeline.",
-            "Structured the application's observability (structured logs and monitoring), supporting failure diagnosis and system maintenance.",
+            "Observability in progress: structured logs and monitoring, to support failure diagnosis.",
           ],
         },
         tags: ["Java", "Spring Boot", "Spring Security", "PostgreSQL", "GitHub Actions", "Docker", "React"],
@@ -143,7 +162,7 @@ export const en = {
         org: "IFTO",
         orgFull: "Federal Institute of Tocantins",
         role: "Associate Degree in Internet Systems",
-        period: "Sep 2024 · Jan 2028 (expected)",
+        period: "Sep 2024 · Jun 2028 (expected)",
         bullets: [
           "Academic and technical deepening in web development, software architecture and engineering.",
         ],
@@ -170,6 +189,7 @@ export const en = {
     role: "Role:",
     period: "Period:",
     accessProject: "Visit Project",
+    viewRepo: "View on GitHub",
     problem: "The Problem",
     solution: "The Solution & Intent",
     nextProject: "Next Project:",

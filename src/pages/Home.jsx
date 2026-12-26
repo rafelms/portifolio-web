@@ -4,6 +4,7 @@ import About from '@/components/layout/About';
 import Timeline from '@/components/layout/Timeline';
 import ScrollShowcase from '@/components/layout/ScrollShowcase';
 import ProjectShowcase from '@/components/layout/ProjectShowcase';
+import MultiAgent from '@/components/layout/MultiAgent';
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Timeline />
       <ScrollShowcase />
       <ProjectShowcase />
+      <MultiAgent />
     </main>
   );
 }
