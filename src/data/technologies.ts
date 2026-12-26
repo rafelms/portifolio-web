@@ -18,7 +18,7 @@ export const technologies: Technology[] = [
   { id: "typescript", name: "TypeScript", icon: "/tech-icons/typescript.svg", projects: ["decida", "edurag", "commit-engenharia", "certifica", "bendito-doce"] },
   { id: "react", name: "React", icon: "/tech-icons/react-svgrepo-com.svg", projects: ["decida", "edurag", "commit-engenharia", "bi2b-consultoria", "bendito-doce"] },
   { id: "tailwind", name: "Tailwind CSS", icon: "/tech-icons/tailwind-svgrepo-com.svg", projects: ["decida", "edurag", "commit-engenharia", "bi2b-consultoria", "bendito-doce"] },
-  { id: "postgresql", name: "PostgreSQL", icon: "/tech-icons/postgresql-logo-svgrepo-com.svg", projects: ["edurag", "certifica", "bendito-doce"] },
+  { id: "postgresql", name: "PostgreSQL", icon: "/tech-icons/postgresql-logo-svgrepo-com.svg", projects: ["edurag", "bendito-doce"] },
   { id: "mysql", name: "MySQL", icon: "/tech-icons/mysql-svgrepo-com.svg", mono: true, projects: ["certifica"] },
   { id: "docker", name: "Docker", icon: "/tech-icons/docker-svgrepo-com.svg", projects: ["edurag", "bendito-doce"] },
   { id: "actions", name: "GitHub Actions", icon: "/tech-icons/github-color-svgrepo-com.svg", projects: ["edurag", "certifica"] },
