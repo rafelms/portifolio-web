@@ -13,7 +13,7 @@ export default function TabBar() {
   return (
     <nav
       aria-label={t.nav.label}
-      className="fixed inset-x-4 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-full bg-white/80 p-1.5 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_12px_32px_-8px_rgba(0,0,0,0.25)] backdrop-blur-xl backdrop-saturate-[1.8] md:hidden"
+      className="fixed inset-x-4 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-full bg-card/80 p-1.5 shadow-[0_0_0_1px_var(--hairline),0_12px_32px_-8px_rgba(0,0,0,0.25)] backdrop-blur-xl backdrop-saturate-[1.8] md:hidden"
     >
       <ul className="grid grid-cols-4">
         {SECTIONS.map((id) => {

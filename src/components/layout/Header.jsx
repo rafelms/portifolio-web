@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
+import ThemeToggle from '@/components/ui/ThemeToggle';
 import { useI18n } from '@/lib/i18n-context';
 import { SECTIONS, useSectionNav } from '@/lib/use-section-nav';
 
@@ -8,7 +9,7 @@ export default function Header() {
   const { active, onHome, handleSectionClick } = useSectionNav();
 
   return (
-    <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl backdrop-saturate-[1.8]">
+    <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl backdrop-saturate-[1.8]">
       <div className="page flex h-14 items-center justify-between gap-6">
         <Link
           to="/"
@@ -43,7 +44,10 @@ export default function Header() {
           </ul>
         </nav>
 
-        <LanguageSwitcher />
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher />
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

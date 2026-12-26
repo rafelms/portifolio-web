@@ -7,6 +7,8 @@ export const pt = {
     about: "Sobre",
     contact: "Contato",
     language: "Idioma",
+    lightTheme: "Mudar para o tema claro",
+    darkTheme: "Mudar para o tema escuro",
   },
   hero: {
     role: "Desenvolvedor Fullstack Jr. com foco em back-end Java.",

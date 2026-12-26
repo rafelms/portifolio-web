@@ -3,6 +3,55 @@
 @tailwind utilities;
 
 @layer base {
+  /* Tema escuro: o padrão do site */
+  :root {
+    color-scheme: dark;
+    --background: 0 0 0; /* #000000 */
+    --surface: 17 18 24; /* #111218 */
+    --card: 26 27 35; /* #1A1B23 */
+    --fill: 34 36 46; /* #22242E */
+    --tile: 48 50 62; /* #30323E */
+    --line: 48 50 62; /* #30323E */
+    --edge: 60 63 78; /* #3C3F4E */
+    --device: 26 27 35; /* #1A1B23 */
+    --text: 245 245 247; /* #F5F5F7 */
+    --muted: 161 163 174; /* #A1A3AE */
+    --accent: 147 168 255; /* #93A8FF */
+    --accent-hover: 183 197 255; /* #B7C5FF */
+    --button: 31 58 158; /* #1F3A9E */
+    --button-hover: 42 75 196; /* #2A4BC4 */
+    --ring: 107 135 255; /* #6B87FF */
+    --selected: 245 245 247; /* #F5F5F7 */
+    --on-selected: 10 10 12; /* #0A0A0C */
+    --success: 76 195 138; /* #4CC38A */
+    --hairline: rgb(255 255 255 / 0.12);
+    --glow: rgb(31 58 158 / 0.55);
+  }
+
+  [data-theme='light'] {
+    color-scheme: light;
+    --background: 255 255 255; /* #FFFFFF */
+    --surface: 245 245 247; /* #F5F5F7 */
+    --card: 255 255 255; /* #FFFFFF */
+    --fill: 232 232 237; /* #E8E8ED */
+    --tile: 255 255 255; /* #FFFFFF */
+    --line: 210 210 215; /* #D2D2D7 */
+    --edge: 201 201 209; /* #C9C9D1 */
+    --device: 29 29 31; /* #1D1D1F */
+    --text: 29 29 31; /* #1D1D1F */
+    --muted: 95 95 100; /* #5F5F64 */
+    --accent: 43 72 201; /* #2B48C9 */
+    --accent-hover: 30 55 166; /* #1E37A6 */
+    --button: 43 72 201; /* #2B48C9 */
+    --button-hover: 30 55 166; /* #1E37A6 */
+    --ring: 43 72 201; /* #2B48C9 */
+    --selected: 255 255 255; /* #FFFFFF */
+    --on-selected: 29 29 31; /* #1D1D1F */
+    --success: 27 127 59; /* #1B7F3B */
+    --hairline: rgb(0 0 0 / 0.08);
+    --glow: transparent;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -19,12 +68,12 @@
   }
 
   :focus-visible {
-    outline: 3px solid theme('colors.accent');
+    outline: 3px solid rgb(var(--ring));
     outline-offset: 3px;
   }
 
   ::selection {
-    @apply bg-accent text-white;
+    @apply bg-button text-white;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -52,7 +101,7 @@
   }
 
   .button-primary {
-    @apply bg-accent text-white hover:bg-accent-hover;
+    @apply bg-button text-white hover:bg-button-hover;
   }
 
   .button-secondary {
@@ -74,6 +123,45 @@
 
   .segment[aria-pressed='true'],
   .segment[aria-current='true'] {
-    @apply bg-white text-text shadow-[0_1px_4px_rgba(0,0,0,0.12)];
+    @apply bg-selected text-on-selected shadow-[0_1px_4px_rgba(0,0,0,0.12)];
   }
+  /* Ícones de marca escuros demais para o fundo preto */
+  [data-theme='dark'] .icon-mono {
+    filter: brightness(0) invert(1);
+  }
+}
+
+/* Troca de tema: o tema novo se abre em círculo a partir do botão (ver ThemeProvider) */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 0.75s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+  to {
+    clip-path: circle(var(--reveal-radius) at var(--reveal-x) var(--reveal-y));
+  }
+}
+
+/* Evita que cada botão anime a própria cor por cima do círculo */
+[data-theme-switching] * {
+  transition: none !important;
+}
+
+/* Navegadores sem View Transitions: as cores se misturam suavemente */
+[data-theme-fading],
+[data-theme-fading] * {
+  transition: color 0.4s, background-color 0.4s, border-color 0.4s, box-shadow 0.4s !important;
 }
