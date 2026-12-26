@@ -200,7 +200,7 @@ const projects: ProjectSource[] = [
   },
   {
     slug: "certifica",
-    tags: ["Java", "Spring Boot", "TypeScript", "PostgreSQL", "GitHub Actions"],
+    tags: ["Java", "Spring Boot", "TypeScript", "PostgreSQL", "MySQL", "GitHub Actions"],
     status: "live",
     role: "Backend",
     gallery: [

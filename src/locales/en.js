@@ -92,6 +92,7 @@ export const en = {
       react: "Interfaces for landing pages, the Decida platform and Bendito Doce.",
       tailwind: "Styling and responsiveness of the interfaces.",
       postgresql: "Database for Certifica and Bendito Doce. In EduRAG it also handles search, with pgvector.",
+      mysql: "Relational database I use on Certifica.",
       docker: "Multi-stage images and Docker Compose to run everything together.",
       actions: "CI/CD pipelines with tests and security checks.",
       terraform: "EduRAG's AWS infrastructure written as code.",
